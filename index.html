@@ -1,0 +1,1152 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Classe contra Classe — o blog da luta amiga. Luta de classes com café, afeto e pé no chão. Publicação exclusiva para a administração, privacidade em primeiro lugar e custo R$ 0.">
+<meta name="color-scheme" content="light">
+<title>Classe contra Classe — O blog da luta amiga</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>✊</text></svg>">
+<!-- Google Fonts (gratuitas, OFL) — mesma dupla do flyer: Space Grotesk + Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   CLASSE CONTRA CLASSE — Design System extraído do flyer (Agente 4)
+   Neo-brutalismo amigável: bordas grossas, sombras duras, creme,
+   rosa, âmbar, verde, textura de meio-tom e tipografia grotesca.
+   ================================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FDFBF7; --ink:#1A1A1A; --body-c:#262626; --ink-soft:#525252; --muted:#737373;
+  --rose:#E11D48; --rose-dark:#BE123C; --rose-100:#FFE4E6; --rose-50:#FFF1F2; --rose-400:#FB7185;
+  --amber:#FBBF24; --amber-soft:#FEF3C7; --amber-50:#FFFBEB; --amber-900:#78350F;
+  --emerald:#10B981; --emerald-soft:#D1FAE5; --emerald-50:#ECFDF5; --emerald-900:#064E3B;
+  --danger:#B91C1C;
+  --font-display:'Space Grotesk','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --sh-sm:4px 4px 0 0 var(--ink);
+  --sh-md:8px 8px 0 0 var(--ink);
+  --sh-lg:12px 12px 0 0 var(--ink);
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--body-c);background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 0);background-size:24px 24px;line-height:1.55;display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--rose-dark)}
+::selection{background:var(--rose);color:#fff}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+h1,h2,h3,.display{font-family:var(--font-display)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;z-index:200;background:#fff;border:2px solid var(--ink);padding:10px 16px;border-radius:999px;box-shadow:var(--sh-sm);text-decoration:none;color:var(--ink);font-weight:700}
+.skip:focus{left:12px}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+main.wrap{flex:1;padding-bottom:10px}
+main:focus{outline:none}
+.muted{color:var(--muted)}
+code{background:var(--amber-soft);border:1px solid var(--ink);padding:1px 6px;border-radius:6px;font-size:.88em}
+
+/* ---------- Topbar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(253,251,247,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--rose);border:2px solid var(--ink);display:grid;place-items:center;font-size:1.05rem;box-shadow:3px 3px 0 0 var(--ink);flex:none}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:.98rem;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05;color:var(--ink)}
+.brand-name small{display:block;font-family:var(--font-body);font-weight:600;font-size:.58rem;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{padding:7px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-weight:700;font-size:.85rem;box-shadow:3px 3px 0 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.nav-links a:hover{background:var(--amber-soft);transform:translate(-1px,-1px);box-shadow:4px 4px 0 0 var(--ink)}
+.nav-links a:active{transform:translate(2px,2px);box-shadow:none}
+
+/* ---------- Faixa (ticker) ---------- */
+.ticker{overflow:hidden;background:var(--amber);border-bottom:3px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker-group{display:flex;align-items:center;padding:6px 0}
+.ticker span{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:0 12px;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:.92rem;font-family:var(--font-body);text-decoration:none;cursor:pointer;background:#fff;color:var(--ink);box-shadow:var(--sh-sm);transition:transform .12s ease,box-shadow .12s ease,background .12s ease;line-height:1.2}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn-primary{background:var(--rose);color:#fff}
+.btn-primary:hover{background:var(--rose-dark)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-amber:hover{background:#F5B015}
+.btn-danger{background:#fff;border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-small{padding:6px 12px;font-size:.82rem}
+.btn-block{width:100%}
+
+/* ---------- Capa (hero no estilo do flyer) ---------- */
+.capa{position:relative;background:var(--bg);border:4px solid var(--ink);border-radius:28px;box-shadow:var(--sh-lg);padding:48px 40px 34px;margin:40px 0 8px;text-align:center}
+.sticker{position:absolute;top:-16px;right:-8px;background:var(--amber);border:2px solid var(--ink);border-radius:999px;padding:8px 20px;font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;transform:rotate(6deg);box-shadow:3px 3px 0 0 var(--ink);color:var(--ink)}
+.badge-afeto{display:inline-block;background:var(--rose-100);color:var(--rose-dark);border:1.5px solid var(--rose);border-radius:999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
+.capa h1{font-size:clamp(2.1rem,6vw,3.9rem);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;color:var(--ink);margin-bottom:10px}
+.capa h1 .rose{color:var(--rose)}
+.tagline{font-family:var(--font-display);font-weight:500;font-size:1.06rem;color:var(--ink-soft)}
+.divider{display:flex;align-items:center;gap:12px;margin:24px auto;max-width:520px}
+.divider::before,.divider::after{content:"";height:2px;background:var(--ink);flex:1}
+.divider span{font-size:1.2rem;letter-spacing:2px}
+.manifesto{text-align:left;background:var(--amber-50);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--sh-sm);padding:20px 22px;margin:0 auto 22px;max-width:660px}
+.manifesto h2{font-size:1.05rem;color:var(--amber-900);margin-bottom:8px}
+.manifesto p{font-size:.94rem;color:var(--body-c);line-height:1.65}
+.capa-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.capa-note{margin-top:16px;font-size:.82rem;color:var(--muted)}
+
+/* ---------- Colunas ---------- */
+.colunas{margin-top:46px}
+.sec-title{font-size:1.45rem;text-align:center;margin-bottom:18px;color:var(--ink)}
+.colunas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.coluna{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;box-shadow:var(--sh-sm);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;width:100%}
+.coluna:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 var(--ink)}
+.coluna-icone{width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.coluna h3{font-size:.97rem;color:var(--ink);margin-bottom:3px;line-height:1.25}
+.coluna p{font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+.coluna .ver{display:inline-block;margin-top:7px;font-size:.76rem;font-weight:800;color:var(--rose-dark)}
+.coluna.rose .coluna-icone{background:var(--rose);color:#fff}
+.coluna.emerald .coluna-icone{background:var(--emerald);color:#fff}
+.coluna.amber .coluna-icone{background:var(--amber);color:var(--ink)}
+.coluna.rose:hover{background:var(--rose-50)}
+.coluna.emerald:hover{background:var(--emerald-50)}
+.coluna.amber:hover{background:var(--amber-50)}
+
+/* ---------- Posts ---------- */
+.posts-section{margin-top:50px}
+#posts{scroll-margin-top:100px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-size:1.5rem;color:var(--ink)}
+.toolbar{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:background .12s ease,color .12s ease}
+.chip:hover{background:var(--amber-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.searchbox input{width:240px;max-width:100%;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 0 var(--ink)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 0 var(--ink);transition:transform .14s ease,box-shadow .14s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 0 var(--ink)}
+.card-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.card-cover{height:112px;display:grid;place-items:center;border-bottom:2px solid var(--ink);position:relative}
+.card-cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 0);background-size:14px 14px}
+.cover-emoji{font-size:2.3rem;position:relative}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat-badge{display:inline-block;width:fit-content;padding:3px 10px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--ink)}
+.cat-rose{background:var(--rose-100);color:var(--rose-dark)}
+.cat-emerald{background:var(--emerald-soft);color:var(--emerald-900)}
+.cat-amber{background:var(--amber-soft);color:var(--amber-900)}
+.card-body h3{font-size:1.08rem;line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.excerpt{font-size:.9rem;color:var(--ink-soft)}
+.meta{font-size:.76rem;color:var(--muted)}
+.card-featured{margin-bottom:24px}
+.card-featured .card-link{flex-direction:row}
+.card-featured .card-cover{height:auto;min-height:210px;width:40%;flex:none;border-bottom:none;border-right:2px solid var(--ink)}
+.card-featured .cover-emoji{font-size:3.2rem}
+.card-featured .card-body{padding:24px 26px;gap:10px}
+.card-featured h3{font-size:1.5rem}
+.card-featured .excerpt{font-size:.98rem}
+
+/* ---------- Página do post ---------- */
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:12px 0 18px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:.82rem;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 0 var(--ink)}
+.backlink:hover{background:var(--amber-soft)}
+.post{max-width:720px;margin:0 auto;padding-top:6px}
+.post-head .cat-badge{margin-bottom:4px}
+.post-head h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.12;color:var(--ink);letter-spacing:-.015em;margin:10px 0}
+.post-cover{height:170px;border:2px solid var(--ink);border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:var(--sh-sm);margin:18px 0 24px}
+.post-cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 0);background-size:14px 14px}
+.post-cover .cover-emoji{font-size:3rem;position:relative}
+.post-body p{margin-bottom:18px;font-size:1.03rem;line-height:1.78;white-space:pre-line}
+.post-body p:first-child{font-size:1.1rem;color:var(--ink)}
+.notice{background:var(--amber-soft);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:.88rem;margin-bottom:14px;font-weight:600}
+.post-admin{margin-top:6px}
+.post-foot{margin-top:24px;padding-top:18px;border-top:2px dashed var(--ink)}
+.post-foot .backlink{margin:0}
+
+/* ---------- Estados vazios / 404 ---------- */
+.empty,.notfound{text-align:center;padding:52px 20px;background:#fff;border:2px dashed var(--ink);border-radius:22px}
+.empty-emoji{font-size:2.8rem;margin-bottom:10px}
+.notfound h1{font-size:1.6rem;margin-bottom:8px;color:var(--ink)}
+.notfound .btn{margin-top:16px}
+
+/* ---------- Bloco CTA escuro (do flyer) ---------- */
+.cta{margin-top:50px;background:var(--ink);color:#FAFAFA;border:2px solid var(--ink);border-radius:22px;padding:28px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:8px 8px 0 0 rgba(26,26,26,.35)}
+.eyebrow-cta{color:var(--rose-400);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cta h3{font-size:1.45rem;color:#fff;margin-top:4px;line-height:1.2}
+.cta .cta-sub{color:#A3A3A3;font-size:.84rem;margin-top:6px}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn-amber{box-shadow:4px 4px 0 0 rgba(255,255,255,.25)}
+
+/* ---------- Sobre ---------- */
+.about{padding-top:26px}
+.about>h1{font-size:2rem;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);margin-bottom:10px}
+.about .lead{color:var(--ink-soft);font-size:1.02rem;max-width:62ch}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px}
+.about-card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:var(--sh-sm)}
+.about-card h2{font-size:1.02rem;margin-bottom:8px;color:var(--ink)}
+.about-card p{color:var(--ink-soft);font-size:.9rem;line-height:1.6}
+.about-card .btn{margin-top:12px}
+
+/* ---------- Admin ---------- */
+.admin{padding-top:26px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 24px}
+.admin-head h1{font-size:1.7rem;color:var(--ink);margin-bottom:5px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh-sm)}
+.admin-row h3{font-size:1.02rem;margin-top:6px;color:var(--ink);line-height:1.3}
+.admin-row .meta{margin-top:4px}
+.admin-row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid var(--ink)}
+.badge-pub{background:var(--emerald-soft);color:var(--emerald-900)}
+.badge-draft{background:var(--amber-soft);color:var(--amber-900)}
+
+/* ---------- Editor ---------- */
+.editor{max-width:740px;margin:0 auto;padding-top:14px}
+.editor h1{font-size:1.7rem;color:var(--ink);margin:6px 0 20px}
+.editor-form{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:var(--sh-md)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:700;font-size:.86rem;color:var(--ink)}
+.field .muted{font-weight:400}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=text],input[type=password],select,textarea{width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+textarea{resize:vertical;line-height:1.6}
+#f-content{min-height:230px}
+.form-error{background:var(--rose-100);color:#9F1239;border:2px solid var(--rose);border-radius:10px;padding:10px 14px;font-size:.88rem;margin-bottom:12px;font-weight:600}
+.editor-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.hint{background:var(--amber-50);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;font-size:.8rem;color:var(--amber-900);margin-top:14px;text-align:left}
+.field .hint{margin-top:6px}
+
+/* ---------- Login ---------- */
+.login-wrap{display:grid;place-items:center;padding-top:44px}
+.login-card{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:var(--sh-lg);padding:32px 30px;max-width:440px;width:100%;text-align:center}
+.login-card .lock{width:56px;height:56px;border-radius:14px;background:var(--rose);border:2px solid var(--ink);box-shadow:3px 3px 0 0 var(--ink);display:grid;place-items:center;font-size:1.6rem;margin:0 auto 12px}
+.login-card h1{font-size:1.45rem;margin-bottom:8px;color:var(--ink)}
+.login-card form{text-align:left;margin-top:18px}
+.login-card label{display:block;font-weight:700;font-size:.86rem;margin-bottom:6px;color:var(--ink)}
+.login-card .form-error{margin-top:10px;margin-bottom:0}
+.login-card .btn{margin-top:14px}
+.login-card .hint{text-align:left}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(26,26,26,.55);display:grid;place-items:center;padding:20px;overflow:auto}
+.modal{background:#fff;border:2px solid var(--ink);border-radius:20px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:26px;position:relative;box-shadow:8px 8px 0 0 var(--ink)}
+.modal h2{font-size:1.25rem;margin-bottom:10px;padding-right:36px;color:var(--ink)}
+.modal p{color:var(--ink-soft);font-size:.94rem;margin-bottom:10px}
+.modal ul{margin:0 0 10px 18px;color:var(--ink-soft);font-size:.92rem}
+.modal li{margin-bottom:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.modal-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--amber-soft);font-size:.9rem;line-height:1}
+.modal-x:hover{background:var(--amber)}
+.no-scroll{overflow:hidden}
+
+/* ---------- Banner de consentimento ---------- */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;padding:14px 16px;pointer-events:none}
+.consent-card{pointer-events:auto;background:var(--ink);color:#FAFAFA;border:2px solid #FAFAFA;border-radius:16px;padding:14px 18px;max-width:780px;width:100%;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:4px 4px 0 0 rgba(0,0,0,.35);font-size:.88rem}
+.consent-actions{display:flex;gap:8px;flex-wrap:wrap}
+.consent .btn-ghost{background:transparent;color:#FAFAFA;border-color:#FAFAFA;box-shadow:none}
+.consent .btn-ghost:hover{background:#FAFAFA;color:var(--ink);transform:none;box-shadow:none}
+
+/* ---------- Toast ---------- */
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#FAFAFA;border:2px solid #FAFAFA;padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--ink);color:#E5E5E5;margin-top:56px}
+.footer-inner{padding:34px 20px 42px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.foot-quote{font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:#fff;max-width:34ch;line-height:1.35}
+.foot-links{font-size:.84rem;color:#A3A3A3}
+.foot-links a{color:#E5E5E5;text-decoration:none;font-weight:600}
+.foot-links a:hover{color:var(--amber)}
+.linklike{background:none;border:none;cursor:pointer;font:inherit;color:#E5E5E5;font-weight:600;padding:0}
+.linklike:hover{color:var(--amber);text-decoration:underline}
+.foot-note{font-size:.76rem;color:#8A8A8A}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:760px){
+  .capa{padding:40px 22px 28px;border-radius:22px}
+  .sticker{right:6px}
+  .field-row{grid-template-columns:1fr}
+  .card-featured .card-link{flex-direction:column}
+  .card-featured .card-cover{width:100%;min-height:140px;border-right:none;border-bottom:2px solid var(--ink)}
+  .card-featured .card-body{padding:18px}
+  .editor-form{padding:18px 14px}
+  .login-card{padding:26px 18px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav-links a{padding:6px 11px;font-size:.8rem}
+  .toolbar{align-items:stretch}
+  .searchbox input{width:100%}
+  .chips{overflow-x:auto;padding-bottom:2px}
+  .colunas-grid{gap:12px}
+  .cta{padding:22px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .ticker-track{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" data-action="skip-main">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#/" aria-label="Classe contra Classe — página inicial">
+        <span class="brand-mark" aria-hidden="true">✊</span>
+        <span class="brand-name">Classe contra Classe<small>o blog da luta amiga</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#/">Início</a>
+        <a href="#/sobre">Sobre</a>
+        <a href="#/admin" class="admin-entry">Admin</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>✊ Luta de classes com café, afeto e pé no chão</span><span>❤️ Textos novos toda terça e sexta</span><span>☕ Teoria sem complicação</span><span>🤝 Trabalhadores unidos (e lindos)</span><span>🎨 Cultura da periferia ao topo</span>
+    </div>
+    <div class="ticker-group">
+      <span>✊ Luta de classes com café, afeto e pé no chão</span><span>❤️ Textos novos toda terça e sexta</span><span>☕ Teoria sem complicação</span><span>🤝 Trabalhadores unidos (e lindos)</span><span>🎨 Cultura da periferia ao topo</span>
+    </div>
+  </div>
+</div>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="foot-quote">“Organizar o otimismo contra o pessimismo da realidade.”</p>
+    <p class="foot-links">
+      <a href="#/">Início</a> ·
+      <a href="#/sobre">Sobre</a> ·
+      <button type="button" class="linklike" data-action="open-privacy">Privacidade</button> ·
+      <a href="#/admin" class="admin-entry">Admin</a>
+    </p>
+    <p class="foot-note">Feito com HTML, CSS e JS puros · custo R$ 0/mês · seus dados ficam só no seu navegador · siga: @classecontraclasse</p>
+  </div>
+</footer>
+
+<div class="consent" id="consentBanner" hidden role="region" aria-label="Aviso de privacidade">
+  <div class="consent-card">
+    <p>🍪 <strong>Sem cookies de rastreio.</strong> Este blog guarda apenas dados locais no seu navegador (textos e sessão). Nada é enviado a terceiros.</p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-action="open-privacy">Política de privacidade</button>
+      <button type="button" class="btn btn-small btn-amber" data-action="accept-consent">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   CLASSE CONTRA CLASSE — blog single-file, custo R$ 0
+   Camadas: utilidades → armazenamento (LGPD) → dados → views → eventos
+   ================================================================ */
+
+/* ---------- 0. Utilidades ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function fmtDate(iso){
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function readMin(text){
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- 1. Armazenamento seguro (LGPD: minimização + fallback) ---------- */
+const K_POSTS = 'ccc:posts:v1';
+const K_CONSENT = 'ccc:consent:v1';
+const K_ADMIN = 'ccc:admin:v1';
+
+const LS = {
+  ok: (() => { try { localStorage.setItem('__r', '1'); localStorage.removeItem('__r'); return true; } catch (e) { return false; } })(),
+  get(k){ if (!this.ok) return null; try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ if (!this.ok) return false; try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k){ if (!this.ok) return; try { localStorage.removeItem(k); } catch (e) {} }
+};
+const SS = {
+  ok: (() => { try { sessionStorage.setItem('__r', '1'); sessionStorage.removeItem('__r'); return true; } catch (e) { return false; } })(),
+  get(k){ if (!this.ok) return null; try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ if (!this.ok) return false; try { sessionStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k){ if (!this.ok) return; try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ---------- 2. Constantes de domínio ---------- */
+const CATS = ['Teoria Sem Complicação', 'Trabalhadores Unidos (e Lindos)', 'Cultura da Periferia ao Topo'];
+const CAT_META = {
+  'Teoria Sem Complicação': {
+    emoji: '☕', tone: 'rose', from: '#FFE4E6', to: '#FECDD3',
+    desc: 'Marx, Rosa, Fanon e outros pensadores explicados de um jeito simples, leve e aplicável à nossa realidade de metrô lotado e boleto vencido.'
+  },
+  'Trabalhadores Unidos (e Lindos)': {
+    emoji: '🤝', tone: 'emerald', from: '#D1FAE5', to: '#A7F3D0',
+    desc: 'Histórias reais de resistência coletiva, organização sindical de base e dicas práticas de como se proteger de chefes abusivos.'
+  },
+  'Cultura da Periferia ao Topo': {
+    emoji: '🎨', tone: 'amber', from: '#FEF3C7', to: '#FDE68A',
+    desc: 'Música, arte popular, literatura combativa e toda a alegria que o capitalismo tenta roubar de nós todos os dias.'
+  }
+};
+const CAT_FALLBACK = { emoji: '✊', tone: 'rose', from: '#FFE4E6', to: '#FECDD3', desc: '' };
+const DEMO_PASSWORD = 'luta2026';
+
+/* ---------- 3. Estado ---------- */
+let consent = LS.get(K_CONSENT) === 'accepted' ? 'accepted' : 'pending';
+let isAdmin = SS.get(K_ADMIN) === '1';
+let cache = null;
+const ui = { cat: 'Todas', q: '', timer: null };
+
+/* ---------- 4. Conteúdo inicial (seed) ---------- */
+function seedPosts(){
+  return [
+    {
+      id: 's1',
+      title: 'Mais-valia explicada no metrô lotado: para onde vai o seu trabalho',
+      category: 'Teoria Sem Complicação',
+      excerpt: 'Você trabalha oito horas e leva para casa menos do que produziu. Isso tem nome — e é mais simples de entender do que parece.',
+      content: `Sabe aquele mês em que você trabalha, trabalha, trabalha e o salário some antes do dia 10? Calma: não é só você. Existe um conceito no meio disso tudo chamado mais-valia — e ele é mais fácil de entender do que parece.
+
+Imagine uma padaria. Em uma hora de trabalho, a pessoa padeira produz pães suficientes para gerar R$ 100. Desse total, uma parte paga o salário dela, o aluguel do forno, a farinha e a energia. O que sobra depois de tudo isso? Esse "resto" é a mais-valia: a diferença entre o que o trabalho produz e o que o trabalho custa. Na economia capitalista, quem é dono do negócio fica com essa diferença.
+
+Quando Marx escreveu sobre isso, no século 19, as fábricas inglesas tinham jornadas de 14 horas e crianças trabalhando. Muito mudou — e muita coisa não mudou. A jornada encurtou, mas a lógica de fundo continua: produzir mais valor do que se recebe de volta.
+
+Entender isso não é questão de decorar nomes: é perceber que o seu tempo tem valor. Por isso discutimos jornada, salário digno, descanso e condições de trabalho. Não é "inveja do patrão": é matemática com consequências.
+
+Na próxima da coluna, vamos destrinchar a jornada de trabalho — e por que lutar por ela nunca foi coisa de gente preguiçosa.`,
+      author: 'Redação CCC',
+      createdAt: '2026-12-26T12:00:00Z',
+      updatedAt: '2026-12-26T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's2',
+      title: 'Como se proteger de um chefe abusivo (sem juridiquês)',
+      category: 'Trabalhadores Unidos (e Lindos)',
+      excerpt: 'Humilhação, metas impossíveis, mensagem fora do horário? Veja o que registrar — e o que fazer — antes de qualquer passo maior.',
+      content: `Chefe abusivo não é "chefe exigente". A linha é simples: exigência fala do trabalho; abuso ataca a pessoa. Gritos, humilhações públicas, ameaças, controle fora do horário e metas impossíveis com o único objetivo de punir são sinais claros — e, muitas vezes, beiram a ilegalidade.
+
+Primeiro passo: registre. Anote datas, horários e o que foi dito. Guarde prints de mensagens, e-mails e nomes de testemunhas — de preferência fora do computador da empresa (seu e-mail pessoal serve). Registro não é vingança: é prova, e prova protege você.
+
+Segundo: conheça seus direitos. A CLT e a Constituição protegem contra assédio e garantem um ambiente de trabalho saudável. Você tem o direito de reclamar sem retaliação. Se houver assédio, os caminhos possíveis incluem o sindicato, a CIPA, o RH — e, se nada resolver, o Ministério Público do Trabalho e a Justiça do Trabalho.
+
+Terceiro: busque companhia. Sindicato, colegas de confiança, rede de apoio. Problemas de trabalho dão mais medo quando são vividos sozinhos — e essa é justamente a arma de quem abusa.
+
+Por fim: não se cobre coragem que ninguém pode ter em um dia ruim. Às vezes o objetivo é juntar força, registro e plano com calma — e cuidar de si também é estratégia.`,
+      author: 'Redação CCC',
+      createdAt: '2026-12-19T12:00:00Z',
+      updatedAt: '2026-12-19T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's3',
+      title: 'Rosa Luxemburgo explicada como se fosse conversa de padaria',
+      category: 'Teoria Sem Complicação',
+      excerpt: 'Economista, jornalista e revolucionária: quem foi a mulher que defendia que a liberdade é sempre liberdade para quem pensa diferente.',
+      content: `Rosa Luxemburgo (1871-1919) foi uma das cabeças mais afiadas do século 20 — e uma das mais mal interpretadas. Nascida na Polônia, fez da escrita uma ferramenta: economia, jornalismo, cartas de amor e panfletos, tudo com a mesma caneta.
+
+A ideia que a tornou famosa: a liberdade não é um luxo, é o método. Numa frase que atravessou o tempo, ela escreveu que "liberdade é sempre a liberdade de quem pensa diferente". Para Rosa, um movimento que silencia quem discorda já perdeu a briga antes de começar.
+
+Ela discordou de Lenin e do próprio partido quando achou que estavam errados — e pagou caro por isso: foi assassinada em 1919, aos 47 anos, numa Berlim convulsionada. Sua memória virou símbolo de uma esquerda que pensa por conta própria.
+
+Para o nosso dia a dia, ficam duas lições: desconfie de verdades fechadas (inclusive as nossas) e não deixe ninguém decidir por você o que é "melhor para todos". Revolução também se faz com dúvida — e com boas perguntas.`,
+      author: 'Redação CCC',
+      createdAt: '2026-12-12T12:00:00Z',
+      updatedAt: '2026-12-12T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's4',
+      title: 'O funk é teoria política com batida: cinco letras que explicam o Brasil',
+      category: 'Cultura da Periferia ao Topo',
+      excerpt: 'Do baile de rua ao paredão: quando a música fala de quebrada, trabalho e sonho, ela também está fazendo análise social.',
+      content: `Desde os anos 1980, o funk carioca conta uma história que muitos livros demoram para contar: a da periferia que produz cultura, renda e política — enquanto é tratada como problema de segurança pública.
+
+1. MC Soffia, "Menina Pretinha": uma criança negra cantando autoestima na porta da escola é, em si, um manifesto. O funk mostrou que também é lugar de infância negra — não só de adulto.
+
+2. Cidinho e Doca, "Rap das Armas": um retrato da violência armada nas favelas que virou hit nacional nos anos 1990 — décadas antes de o noticiário mainstream olhar para o tema com a mesma intimidade.
+
+3. MC João, "Baile de Favela": o baile como território de lazer, encontro e economia própria. Quando a letra fala de "novinha desce", ela também descreve um circuito cultural que movimenta bairros inteiros.
+
+4. Anitta, "Vai Malandra": a quebrada como estética e vitrine global. O funk saiu do morro para o mundo — e o mundo veio conferir de onde vinha o som.
+
+5. Tati Quebra Barraco, "Boladona": mulher periférica mandando na pista e no próprio desejo, no começo dos anos 2000. Voz feminina que abriu portas — e que nunca pediu licença.
+
+Nada disso é "só música". Quando a quebrada canta, ela escreve memória, denúncia e projeto de futuro. Segue o baile — e segue a luta.`,
+      author: 'Redação CCC',
+      createdAt: '2026-12-05T12:00:00Z',
+      updatedAt: '2026-12-05T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's5',
+      title: 'Assembleia de bairro: o guia de sobrevivência para a primeira vez',
+      category: 'Trabalhadores Unidos (e Lindos)',
+      excerpt: 'Vai à sua primeira reunião de bairro, sindicato ou coletivo? Respire: a gente explica o formato, o jargão e como sair de lá sem susto.',
+      content: `A primeira assembleia assusta: gente falando junto, a palavra "regimento" sendo jogada pra todo lado, alguém propondo "encaminhamentos". Respire fundo. A assembleia é só um acordo coletivo sobre como decidir junto — e tem até manual de etiqueta.
+
+Como funciona: existe uma pauta (os assuntos do dia), um tempo para cada ponto e, no fim, votações. Maioria decide — mas o combinado é ouvir quem discorda. Se ninguém explicou a pauta, pergunte antes de começar. Isso não é ignorância: é cuidado com a coletividade.
+
+Dicionário rápido: "encaminhamento" = o que será feito depois; "deliberar" = decidir; "quórum" = número mínimo de gente para a decisão valer. Anote as palavras novas — em duas assembleias você estará usando todas.
+
+Dica de ouro: fale uma vez, ouça duas. Propostas ficam melhores quando alguém pergunta "e quem fica de fora disso?". E se a reunião estiver virando ringue, peça uma pausa. Café ajuda. Sério: às vezes o melhor acordo sai na fila do pão de queijo.`,
+      author: 'Redação CCC',
+      createdAt: '2026-11-28T12:00:00Z',
+      updatedAt: '2026-11-28T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's6',
+      title: 'Sindicalização 101: seus direitos de se organizar (e os medos que dá para perder)',
+      category: 'Trabalhadores Unidos (e Lindos)',
+      excerpt: 'Contribuir com o sindicato dá medo? Entenda o que a lei diz, o que o sindicato faz — e o que ninguém pode fazer com você por causa disso.',
+      content: `Existe um medo antigo: "se eu me sindicalizar, eu viro alvo". É importante separar lenda de lei. A Constituição garante a liberdade de associação sindical — e nenhum empregador pode punir, transferir ou demitir alguém por participar de atividades sindicais. Isso tem nome: assédio antissindical.
+
+O que o sindicato faz: negocia salários e benefícios na data-base, fiscaliza condições de trabalho, ajuda em rescisões e representa a categoria coletivamente. Não é clube de amigos: é instrumento de negociação coletiva.
+
+Como funciona a contribuição: existem diferentes modelos (associativo, assistencial, negocial) e cada categoria tem suas regras. Pergunte ao seu sindicato como funciona o seu caso — informação é o melhor antídoto contra boato.
+
+Comece pequeno: converse com colegas, descubra o sindicato da sua categoria, acompanhe as assembleias. Organização é hábito — e hábito se constrói com café e paciência.`,
+      author: 'Redação CCC',
+      createdAt: '2026-12-29T12:00:00Z',
+      updatedAt: '2026-12-29T12:00:00Z',
+      status: 'draft'
+    }
+  ];
+}
+
+/* ---------- 5. Camada de dados (repositório local) ---------- */
+function allPosts(){
+  if (cache) return cache;
+  if (consent === 'accepted'){
+    const raw = LS.get(K_POSTS);
+    if (raw){
+      try { const arr = JSON.parse(raw); if (Array.isArray(arr)){ cache = arr; return cache; } } catch (e) {}
+    }
+  }
+  cache = seedPosts();
+  persist();
+  return cache;
+}
+function persist(){ if (consent === 'accepted') LS.set(K_POSTS, JSON.stringify(cache)); }
+function setPosts(posts){ cache = posts; persist(); }
+
+function savePost(data){
+  const posts = allPosts().slice();
+  const now = new Date().toISOString();
+  if (data.id){
+    const i = posts.findIndex(p => p.id === data.id);
+    if (i === -1) return null;
+    posts[i] = Object.assign({}, posts[i], {
+      title: data.title, category: data.category, excerpt: data.excerpt,
+      content: data.content, status: data.status,
+      updatedAt: now, readMin: readMin(data.content)
+    });
+    setPosts(posts);
+    return posts[i];
+  }
+  const post = {
+    id: uid(), title: data.title, category: data.category, excerpt: data.excerpt,
+    content: data.content, status: data.status,
+    author: 'Redação CCC', createdAt: now, updatedAt: now, readMin: readMin(data.content)
+  };
+  posts.push(post);
+  setPosts(posts);
+  return post;
+}
+function toggleStatus(id){
+  const posts = allPosts().slice();
+  const p = posts.find(x => x.id === id);
+  if (!p) return null;
+  p.status = p.status === 'published' ? 'draft' : 'published';
+  p.updatedAt = new Date().toISOString();
+  setPosts(posts);
+  return p;
+}
+function deletePost(id){ setPosts(allPosts().filter(x => x.id !== id)); }
+
+/* ---------- 6. Autenticação (demo) e LGPD ---------- */
+function login(pw){
+  if (pw === DEMO_PASSWORD){ isAdmin = true; SS.set(K_ADMIN, '1'); return true; }
+  return false;
+}
+function logout(){ isAdmin = false; SS.del(K_ADMIN); }
+
+function acceptConsent(){
+  consent = 'accepted';
+  LS.set(K_CONSENT, 'accepted');
+  if (cache) LS.set(K_POSTS, JSON.stringify(cache));
+  const b = $('#consentBanner'); if (b) b.hidden = true;
+  toast('Consentimento registrado. Tudo fica só no seu navegador.');
+}
+function wipeData(){
+  LS.del(K_POSTS); LS.del(K_CONSENT); SS.del(K_ADMIN);
+  cache = null; consent = 'pending'; isAdmin = false;
+  closeModal();
+  const b = $('#consentBanner'); if (b) b.hidden = false;
+  toast('Dados locais apagados.');
+  navigate('#/');
+}
+
+/* ---------- 7. UI: toast, modal, navegação ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+let lastFocus = null;
+function openModal(inner){
+  const root = $('#modal-root');
+  root.innerHTML =
+    '<div class="overlay">' +
+      '<div class="modal" role="dialog" aria-modal="true">' +
+        '<button type="button" class="modal-x" data-action="close-modal" aria-label="Fechar">✕</button>' +
+        inner +
+      '</div>' +
+    '</div>';
+  const modal = root.querySelector('.modal');
+  const h2 = modal.querySelector('h2');
+  if (h2){ h2.id = 'modal-title'; modal.setAttribute('aria-labelledby', 'modal-title'); }
+  lastFocus = document.activeElement;
+  const x = modal.querySelector('.modal-x');
+  if (x) x.focus();
+  document.body.classList.add('no-scroll');
+}
+function closeModal(){
+  const root = $('#modal-root');
+  if (!root || !root.firstChild) return;
+  root.innerHTML = '';
+  document.body.classList.remove('no-scroll');
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  lastFocus = null;
+}
+function modalOpen(){ const r = $('#modal-root'); return !!(r && r.firstChild); }
+
+function navigate(hash){
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+/* ---------- 8. Views ---------- */
+function catBadge(cat){
+  const m = CAT_META[cat] || CAT_FALLBACK;
+  return '<span class="cat-badge cat-' + m.tone + '">' + esc(cat) + '</span>';
+}
+
+function capaHTML(){
+  return `
+  <section class="capa">
+    <div class="sticker" aria-hidden="true">ESTREIA HOJE! 🌟</div>
+    <span class="badge-afeto">Um espaço de ideias &amp; afeto</span>
+    <h1>CLASSE <span class="rose">CONTRA</span> CLASSE</h1>
+    <p class="tagline">Luta de classes com café, afeto e pé no chão.</p>
+    <div class="divider" aria-hidden="true"><span>✊❤️</span></div>
+    <div class="manifesto">
+      <h2>📢 Quem disse que a revolução precisa ser carrancuda?</h2>
+      <p>O <strong>Classe contra Classe</strong> é um blog feito para quem trabalha, corre atrás e sabe que o mundo pode ser muito mais justo. Aqui, nós traduzimos a economia política para o dia a dia, discutimos nossos direitos sem juridiquês e compartilhamos a esperança ativa de uma sociedade livre de opressão.</p>
+    </div>
+    <div class="capa-actions">
+      <button type="button" class="btn btn-primary" data-action="scroll-posts">Ler as colunas</button>
+      <a class="btn" href="#/sobre">Sobre o blog</a>
+    </div>
+    <p class="capa-note">🔒 Publicação exclusiva para a administração — quem lê, só lê.</p>
+  </section>`;
+}
+
+function colunasHTML(){
+  return `
+  <section class="colunas" aria-labelledby="colunas-title">
+    <h2 class="sec-title" id="colunas-title">O que rola nas nossas colunas?</h2>
+    <div class="colunas-grid">
+      ${CATS.map(c => {
+        const m = CAT_META[c] || CAT_FALLBACK;
+        return `
+        <button type="button" class="coluna ${m.tone}" data-action="goto-cat" data-cat="${c}">
+          <span class="coluna-icone" aria-hidden="true">${m.emoji}</span>
+          <span>
+            <h3>${esc(c)}</h3>
+            <p>${esc(m.desc)}</p>
+            <span class="ver">Ver os textos →</span>
+          </span>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
+function ctaHTML(){
+  return `
+  <section class="cta" aria-label="Sobre o blog">
+    <div>
+      <p class="eyebrow-cta">Textos novos toda terça e sexta</p>
+      <h3>A luta continua — e o café também. ✊☕</h3>
+      <p class="cta-sub">Blog independente, feito com afeto, opinião e custo R$ 0.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-amber" href="#/sobre">Conhecer o blog</a>
+      <button type="button" class="btn" data-action="scroll-top">↑ Voltar ao topo</button>
+    </div>
+  </section>`;
+}
+
+function viewHome(){
+  document.title = 'Classe contra Classe — O blog da luta amiga';
+  $('#app').innerHTML = capaHTML() + colunasHTML() + `
+    <section id="posts" class="posts-section" aria-labelledby="posts-title">
+      <div class="section-head">
+        <h2 id="posts-title">Últimos escritos</h2>
+        <p class="muted" id="postCount" aria-live="polite"></p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filtrar por coluna">
+          ${['Todas'].concat(CATS).map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${ui.cat === c}">${c}</button>`).join('')}
+        </div>
+        <div class="searchbox">
+          <label class="sr-only" for="search">Buscar textos</label>
+          <input id="search" type="search" placeholder="Buscar textos…" value="${esc(ui.q)}" autocomplete="off">
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>` + ctaHTML();
+  renderGrid();
+}
+
+function cardHTML(p, featured){
+  const m = CAT_META[p.category] || CAT_FALLBACK;
+  return `
+  <article class="card${featured ? ' card-featured' : ''}">
+    <a class="card-link" href="#/post/${encodeURIComponent(p.id)}" aria-label="Ler: ${esc(p.title)}">
+      <div class="card-cover" style="background:linear-gradient(135deg, ${m.from}, ${m.to})" aria-hidden="true"><span class="cover-emoji">${m.emoji}</span></div>
+      <div class="card-body">
+        ${catBadge(p.category)}
+        <h3>${esc(p.title)}</h3>
+        <p class="excerpt">${esc(p.excerpt)}</p>
+        <p class="meta">${fmtDate(p.createdAt)} · ${p.readMin || readMin(p.content)} min de leitura</p>
+      </div>
+    </a>
+  </article>`;
+}
+
+function renderGrid(){
+  const grid = $('#grid');
+  if (!grid) return;
+  const q = norm(ui.q.trim());
+  const pub = allPosts()
+    .filter(p => p.status === 'published')
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const filtered = pub.filter(p =>
+    (ui.cat === 'Todas' || p.category === ui.cat) &&
+    (!q || norm(p.title + ' ' + p.excerpt + ' ' + p.content).includes(q))
+  );
+  const count = $('#postCount');
+  if (count) count.textContent = filtered.length ? (filtered.length + (filtered.length > 1 ? ' textos' : ' texto')) : '';
+  if (!filtered.length){
+    grid.innerHTML = '<div class="empty"><div class="empty-emoji">🪧</div><p>Nenhum texto encontrado por aqui.</p><p class="muted">Tente outra palavra ou coluna.</p></div>';
+    return;
+  }
+  const showFeatured = ui.cat === 'Todas' && !q && filtered.length > 1;
+  if (showFeatured){
+    const f = filtered[0];
+    const rest = filtered.slice(1);
+    grid.innerHTML = cardHTML(f, true) + '<div class="grid">' + rest.map(p => cardHTML(p, false)).join('') + '</div>';
+  } else {
+    grid.innerHTML = '<div class="grid">' + filtered.map(p => cardHTML(p, false)).join('') + '</div>';
+  }
+}
+
+function notFoundHTML(title, msg){
+  return `<section class="notfound"><div class="empty-emoji">📭</div><h1>${esc(title)}</h1><p class="muted">${esc(msg)}</p><a class="btn btn-primary" href="#/">Voltar ao início</a></section>`;
+}
+
+function viewPost(id){
+  const p = allPosts().find(x => x.id === id);
+  if (!p || (p.status !== 'published' && !isAdmin)){
+    document.title = 'Texto não encontrado · Classe contra Classe';
+    $('#app').innerHTML = notFoundHTML('Texto não encontrado', 'Ele pode ter sido despublicado ou nunca existiu. Que tal voltar para a home?');
+    return;
+  }
+  document.title = p.title + ' · Classe contra Classe';
+  const m = CAT_META[p.category] || CAT_FALLBACK;
+  const paras = p.content.split(/\n\s*\n/).map(t => `<p>${esc(t.trim())}</p>`).join('');
+  $('#app').innerHTML = `
+  <article class="post">
+    <a class="backlink" href="#/">← Voltar para o início</a>
+    ${p.status !== 'published' ? '<div class="notice">📝 Rascunho — visível apenas para a administração.</div>' : ''}
+    <header class="post-head">
+      ${catBadge(p.category)}
+      <h1>${esc(p.title)}</h1>
+      <p class="meta">Por ${esc(p.author || 'Redação CCC')} · ${fmtDate(p.createdAt)} · ${p.readMin || readMin(p.content)} min de leitura</p>
+    </header>
+    <div class="post-cover" style="background:linear-gradient(135deg, ${m.from}, ${m.to})" aria-hidden="true"><span class="cover-emoji">${m.emoji}</span></div>
+    <div class="post-body">${paras}</div>
+    ${isAdmin ? `<div class="post-admin"><a class="btn btn-small" href="#/admin/editar/${encodeURIComponent(p.id)}">✏️ Editar este post</a></div>` : ''}
+    <footer class="post-foot"><a class="backlink" href="#/">← Ver mais textos</a></footer>
+  </article>`;
+}
+
+function viewSobre(){
+  document.title = 'Sobre · Classe contra Classe';
+  $('#app').innerHTML = `
+  <section class="about">
+    <h1>Sobre o Classe contra Classe</h1>
+    <p class="lead">Um blog de opinião e análise sobre trabalho, direitos e cultura — feito para quem trabalha, corre atrás e acredita que o mundo pode ser mais justo. Luta de classes com café, afeto e pé no chão.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h2>🔒 Só o admin publica</h2>
+        <p>Quem lê, só lê: navegar, buscar e ler é livre. Criar, editar, publicar e excluir exige a senha de administração — nesta demo, <code>luta2026</code>. Em produção, a publicação fica protegida por um CMS baseado em Git com acesso restrito ao repositório.</p>
+      </div>
+      <div class="about-card">
+        <h2>🛡️ Privacidade em primeiro lugar</h2>
+        <p>Nada de rastreadores, cookies de terceiros ou cadastro de leitores. O pouco que existe fica no seu próprio navegador — e você pode apagar quando quiser.</p>
+        <button type="button" class="btn btn-small" data-action="open-privacy">Ver política de privacidade</button>
+      </div>
+      <div class="about-card">
+        <h2>🎨 Identidade visual</h2>
+        <p>Extraída do nosso flyer: neo-brutalismo amigável — bordas grossas, sombras duras, creme #FDFBF7, rosa #E11D48 e âmbar #FBBF24, textura de meio-tom e tipografia Space Grotesk + Plus Jakarta Sans.</p>
+      </div>
+      <div class="about-card">
+        <h2>⚙️ Como foi feito</h2>
+        <p>HTML, CSS e JavaScript puros, num único arquivo: sem frameworks, sem CDN de script, sem banco de dados externo. Fontes gratuitas do Google Fonts (com fallback do sistema) e hospedagem estática gratuita.</p>
+      </div>
+      <div class="about-card">
+        <h2>🐾 Acessível por padrão</h2>
+        <p>Contraste adequado, navegação por teclado, foco visível, textos alternativos e respeito a quem prefere menos animação.</p>
+      </div>
+      <div class="about-card">
+        <h2>✊ Linha editorial</h2>
+        <p>Conteúdo de opinião, sem falsa neutralidade: teoria explicada sem complicação, direitos sem juridiquês e cultura da periferia ao topo. Erramos? A gente corrige.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Admin ---------- */
+function viewAdmin(h){
+  if (!isAdmin){ viewLogin(); return; }
+  if (h === '#/admin/novo'){ viewEditor(null); return; }
+  if (h.startsWith('#/admin/editar/')){ viewEditor(decodeURIComponent(h.slice(15))); return; }
+  viewDashboard();
+}
+
+function viewLogin(){
+  document.title = 'Área do administrador · Classe contra Classe';
+  $('#app').innerHTML = `
+  <section class="login-wrap">
+    <div class="login-card">
+      <div class="lock" aria-hidden="true">🔒</div>
+      <h1>Área do administrador</h1>
+      <p class="muted">Só quem tem a chave publica por aqui. Entre para gerenciar os posts.</p>
+      <form id="loginForm" novalidate>
+        <label for="pw">Senha de administração</label>
+        <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="loginError" role="alert" hidden>Senha incorreta. Tente novamente.</p>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+      <p class="hint">🧪 Demonstração local: use a senha <code>luta2026</code>. Em produção, a publicação é protegida pelo repositório/CMS (veja “Sobre”).</p>
+    </div>
+  </section>`;
+  const pw = $('#pw');
+  if (pw) pw.focus();
+}
+
+function viewDashboard(){
+  document.title = 'Painel do administrador · Classe contra Classe';
+  const posts = allPosts().slice().sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+  const pub = posts.filter(p => p.status === 'published').length;
+  $('#app').innerHTML = `
+  <section class="admin">
+    <div class="admin-head">
+      <div>
+        <h1>Painel do administrador</h1>
+        <p class="muted">${posts.length} post${posts.length !== 1 ? 's' : ''} no total · ${pub} publicado${pub !== 1 ? 's' : ''} · só você publica aqui.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn btn-primary" href="#/admin/novo">＋ Novo post</a>
+        <button type="button" class="btn" data-action="logout">Sair</button>
+      </div>
+    </div>
+    <div class="admin-list">
+      ${posts.length ? posts.map(adminRowHTML).join('') : '<div class="empty"><div class="empty-emoji">🗂️</div><p>Nenhum post ainda. Crie o primeiro!</p></div>'}
+    </div>
+  </section>`;
+}
+
+function adminRowHTML(p){
+  const published = p.status === 'published';
+  return `
+  <article class="admin-row">
+    <div class="admin-row-main">
+      <span class="badge ${published ? 'badge-pub' : 'badge-draft'}">${published ? 'Publicado' : 'Rascunho'}</span>
+      <h3>${esc(p.title)}</h3>
+      <p class="meta">${esc(p.category)} · atualizado em ${fmtDate(p.updatedAt || p.createdAt)}</p>
+    </div>
+    <div class="admin-row-actions">
+      <button type="button" class="btn btn-small" data-action="toggle-status" data-id="${p.id}">${published ? 'Despublicar' : 'Publicar'}</button>
+      <a class="btn btn-small" href="#/admin/editar/${encodeURIComponent(p.id)}">Editar</a>
+      <button type="button" class="btn btn-small btn-danger" data-action="delete-post" data-id="${p.id}">Excluir</button>
+      ${published ? `<a class="btn btn-small" href="#/post/${encodeURIComponent(p.id)}">Ver</a>` : ''}
+    </div>
+  </article>`;
+}
+
+function viewEditor(id){
+  let p = null;
+  if (id){
+    p = allPosts().find(x => x.id === id);
+    if (!p){
+      $('#app').innerHTML = notFoundHTML('Post não encontrado', 'Volte ao painel e tente de novo.');
+      return;
+    }
+  }
+  document.title = (p ? 'Editar post' : 'Novo post') + ' · Classe contra Classe';
+  $('#app').innerHTML = `
+  <section class="editor">
+    <a class="backlink" href="#/admin">← Voltar ao painel</a>
+    <h1>${p ? 'Editar post' : 'Novo post'}</h1>
+    <form id="postForm" class="editor-form" novalidate>
+      <input type="hidden" name="id" value="${p ? esc(p.id) : ''}">
+      <div class="field">
+        <label for="f-title">Título *</label>
+        <input id="f-title" name="title" type="text" maxlength="110" required value="${p ? esc(p.title) : ''}" placeholder="Ex.: O que é luta de classes, afinal?">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-cat">Coluna *</label>
+          <select id="f-cat" name="category" required>${CATS.map(c => `<option ${p && p.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field">
+          <label for="f-status">Salvar como</label>
+          <select id="f-status" name="status">
+            <option value="published" ${!p || p.status === 'published' ? 'selected' : ''}>Publicado</option>
+            <option value="draft" ${p && p.status === 'draft' ? 'selected' : ''}>Rascunho</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-excerpt">Resumo <span class="muted">(aparece na lista; opcional)</span></label>
+        <textarea id="f-excerpt" name="excerpt" rows="2" maxlength="220" placeholder="Uma ou duas frases que dão vontade de ler…">${p ? esc(p.excerpt) : ''}</textarea>
+      </div>
+      <div class="field">
+        <label for="f-content">Conteúdo *</label>
+        <textarea id="f-content" name="content" rows="12" required placeholder="Escreva aqui. Separe os parágrafos com uma linha em branco.">${p ? esc(p.content) : ''}</textarea>
+        <p class="hint">Dica: separe parágrafos com uma linha em branco.</p>
+      </div>
+      <p class="form-error" id="postError" role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="submit" class="btn btn-primary">${p ? 'Salvar alterações' : 'Salvar post'}</button>
+        <a class="btn" href="#/admin">Cancelar</a>
+      </div>
+    </form>
+  </section>`;
+}
+
+/* ---------- 9. Fluxos ---------- */
+function handlePostSubmit(f){
+  const fd = new FormData(f);
+  const title = String(fd.get('title') || '').trim();
+  const content = String(fd.get('content') || '').trim();
+  const errEl = $('#postError');
+  if (!title || !content){
+    if (errEl){
+      errEl.textContent = !title ? 'Dê um título ao post.' : 'Escreva o conteúdo do post.';
+      errEl.hidden = false;
+    }
+    const target = !title ? f.querySelector('#f-title') : f.querySelector('#f-content');
+    if (target) target.focus();
+    return;
+  }
+  if (errEl) errEl.hidden = true;
+  let excerpt = String(fd.get('excerpt') || '').trim();
+  if (!excerpt){
+    excerpt = content.replace(/\s+/g, ' ').slice(0, 150).trim();
+    if (content.length > 150) excerpt += '…';
+  }
+  const data = {
+    title: title,
+    category: String(fd.get('category') || CATS[0]),
+    excerpt: excerpt,
+    content: content,
+    status: String(fd.get('status') || 'published')
+  };
+  const id = String(fd.get('id') || '');
+  if (id) data.id = id;
+  const saved = savePost(data);
+  if (!saved){ toast('Não foi possível salvar: post não encontrado.'); return; }
+  toast(saved.status === 'published' ? 'Post salvo e publicado! ✊' : 'Rascunho salvo. 📝');
+  navigate('#/admin');
+}
+
+function askDelete(id){
+  const p = allPosts().find(x => x.id === id);
+  if (!p) return;
+  openModal(
+    '<h2>Excluir post?</h2>' +
+    '<p>“' + esc(p.title) + '” será removido permanentemente deste navegador. Essa ação não pode ser desfeita.</p>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn" data-action="close-modal">Cancelar</button>' +
+      '<button type="button" class="btn btn-danger" data-action="confirm-delete" data-id="' + p.id + '">Excluir</button>' +
+    '</div>'
+  );
+}
+
+function openPrivacy(){
+  openModal(
+    '<h2>Política de Privacidade (versão demo)</h2>' +
+    '<div class="modal-text">' +
+      '<p><strong>Resumo:</strong> este blog não coleta dados pessoais em servidor algum. Tudo o que existe fica no seu próprio navegador.</p>' +
+      '<ul>' +
+        '<li><strong>O que fica salvo:</strong> os textos dos posts (para o blog funcionar), sua preferência de consentimento e, se você entrar como administrador, um marcador de sessão.</li>' +
+        '<li><strong>Onde:</strong> apenas em <em>localStorage</em> / <em>sessionStorage</em> do seu dispositivo.</li>' +
+        '<li><strong>Para quê:</strong> manter o conteúdo e a sessão de administração funcionando. Nada é enviado a terceiros.</li>' +
+        '<li><strong>Base legal:</strong> seu consentimento, dado ao clicar em “Aceitar” no aviso inicial.</li>' +
+        '<li><strong>Retenção:</strong> até você apagar. Sem prazo automático e sem cópia em outro lugar.</li>' +
+        '<li><strong>Seus direitos:</strong> a qualquer momento você pode apagar tudo com o botão abaixo (equivale a revogar o consentimento).</li>' +
+      '</ul>' +
+      '<p class="hint">🛡️ Em produção, o blog é um site estático com CMS open source — sem cadastro de leitores, sem cookies de terceiros e com dados mínimos.</p>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn" data-action="close-modal">Fechar</button>' +
+      '<button type="button" class="btn btn-danger" data-action="wipe-data">Apagar meus dados locais</button>' +
+    '</div>'
+  );
+}
+
+/* ---------- 10. Roteador e render ---------- */
+function render(){
+  const h = location.hash || '#/';
+  if (h.startsWith('#/post/')) viewPost(decodeURIComponent(h.slice(7)));
+  else if (h === '#/sobre') viewSobre();
+  else if (h.startsWith('#/admin')) viewAdmin(h);
+  else viewHome();
+  updateNav();
+  window.scrollTo(0, 0);
+}
+
+function updateNav(){
+  document.querySelectorAll('.admin-entry').forEach(a => { a.textContent = isAdmin ? 'Painel' : 'Admin'; });
+}
+
+/* ---------- 11. Eventos (delegação) ---------- */
+document.addEventListener('click', function(e){
+  if (e.target && e.target.classList && e.target.classList.contains('overlay')){ closeModal(); return; }
+
+  const actionEl = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (actionEl){
+    const action = actionEl.dataset.action;
+    if (action === 'skip-main'){ e.preventDefault(); const app = $('#app'); if (app) app.focus(); return; }
+    if (action === 'scroll-posts'){ const el = $('#posts'); if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (action === 'scroll-top'){ window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }); return; }
+    if (action === 'goto-cat'){
+      ui.cat = actionEl.dataset.cat || 'Todas';
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.cat === ui.cat)));
+      renderGrid();
+      const el = $('#posts'); if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    if (action === 'accept-consent'){ acceptConsent(); return; }
+    if (action === 'open-privacy'){ openPrivacy(); return; }
+    if (action === 'wipe-data'){ wipeData(); return; }
+    if (action === 'close-modal'){ closeModal(); return; }
+    if (action === 'logout'){ logout(); toast('Você saiu do painel.'); navigate('#/'); return; }
+    if (action === 'toggle-status'){
+      const p = toggleStatus(actionEl.dataset.id);
+      if (p){ toast(p.status === 'published' ? 'Post publicado! ✊' : 'Post despublicado — agora é rascunho.'); render(); }
+      return;
+    }
+    if (action === 'delete-post'){ askDelete(actionEl.dataset.id); return; }
+    if (action === 'confirm-delete'){
+      deletePost(actionEl.dataset.id);
+      closeModal();
+      toast('Post excluído.');
+      render();
+      return;
+    }
+    return;
+  }
+
+  const chip = e.target.closest ? e.target.closest('.chip') : null;
+  if (chip){
+    ui.cat = chip.dataset.cat;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    renderGrid();
+    return;
+  }
+});
+
+document.addEventListener('submit', function(e){
+  const f = e.target;
+  if (!f || !f.id) return;
+  if (f.id === 'loginForm'){
+    e.preventDefault();
+    const fd = new FormData(f);
+    if (login(String(fd.get('pw') || ''))){
+      toast('Bem-vindo de volta, administrador! ✊');
+      render();
+    } else {
+      const err = $('#loginError');
+      if (err) err.hidden = false;
+      const pw = f.querySelector('#pw');
+      if (pw){ pw.select(); pw.focus(); }
+    }
+    return;
+  }
+  if (f.id === 'postForm'){
+    e.preventDefault();
+    handlePostSubmit(f);
+    return;
+  }
+});
+
+function onSearchInput(e){
+  if (e.target && e.target.id === 'search'){
+    ui.q = e.target.value;
+    clearTimeout(ui.timer);
+    ui.timer = setTimeout(renderGrid, 140);
+  }
+}
+document.addEventListener('input', onSearchInput);
+document.addEventListener('search', onSearchInput);
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && modalOpen()) closeModal();
+});
+
+/* ---------- 12. Início ---------- */
+function init(){
+  const banner = $('#consentBanner');
+  if (banner && consent !== 'accepted') banner.hidden = false;
+  window.addEventListener('hashchange', render);
+  render();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
