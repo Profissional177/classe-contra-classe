@@ -1,0 +1,1051 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ronrom — blog de gatos com histórias, dicas e curiosidades. Publicação exclusiva para administração, privacidade em primeiro lugar e custo R$ 0.">
+<meta name="color-scheme" content="light">
+<title>Ronrom — o blog dos gatos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🐾</text></svg>">
+<style>
+/* ================= Ronrom Design System (Agente 4) ================= */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFF8EE; --surface:#FFFFFF; --ink:#3B2A20; --ink-soft:#6E5A4E;
+  --primary:#E8792E; --primary-dark:#C95F1B; --sage:#7C9A6D; --butter:#F2C14E;
+  --line:#EADFCE; --danger:#C4453B; --radius:18px;
+  --shadow:0 10px 30px rgba(59,42,32,.09);
+  --font-display:Georgia,'Times New Roman',serif;
+  --font-body:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.55;display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--primary-dark)}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:3px solid #F0A35C;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;z-index:200;background:#fff;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-weight:600}
+.skip:focus{left:12px}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+main.wrap{flex:1;padding-bottom:64px}
+main:focus{outline:none}
+.muted{color:var(--ink-soft)}
+
+/* ---------- Topbar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:1.3rem;line-height:1.05}
+.brand-paw{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none}
+.brand small{display:block;font-family:var(--font-body);font-weight:600;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
+.nav-links a:hover{background:#F6EBDC}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:.95rem;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;font-family:var(--font-body);line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-danger{background:#fff;border-color:#E7B8B3;color:var(--danger)}
+.btn-danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-small{padding:6px 12px;font-size:.85rem}
+.btn-block{width:100%}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:42px 44px;margin-top:28px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.35),rgba(242,193,78,0) 70%)}
+.eyebrow{display:inline-block;background:#F6EBDC;color:#8A5A2B;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}
+.lead{color:var(--ink-soft);font-size:1.05rem;max-width:46ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero-note{margin-top:16px;font-size:.84rem;color:var(--ink-soft)}
+.hero-art{position:relative;z-index:1;display:flex;justify-content:center}
+.hero-art svg{width:min(100%,300px);height:auto}
+
+/* ---------- Seção de posts ---------- */
+.posts-section{margin-top:44px}
+#posts{scroll-margin-top:90px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-family:var(--font-display);font-size:1.75rem}
+.toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);font-weight:600;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#FFF8EE;border-color:var(--ink)}
+.searchbox input{width:230px;max-width:100%;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface)}
+.searchbox input:focus-visible{border-color:var(--primary)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(59,42,32,.05);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.card-cover{height:120px;display:grid;place-items:center}
+.cover-emoji{font-size:2.6rem;filter:drop-shadow(0 4px 6px rgba(59,42,32,.15))}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-family:var(--font-display);font-size:1.2rem;line-height:1.3}
+.chip-static{display:inline-block;width:fit-content;padding:4px 10px;border-radius:999px;background:#F6EBDC;color:#8A5A2B;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.excerpt{color:var(--ink-soft);font-size:.95rem}
+.meta{font-size:.8rem;color:var(--ink-soft);opacity:.85}
+.card-featured{margin-bottom:24px}
+.card-featured .card-link{flex-direction:row}
+.card-featured .card-cover{height:auto;min-height:220px;width:42%;flex:none}
+.card-featured .cover-emoji{font-size:3.6rem}
+.card-featured .card-body{padding:28px 30px;gap:10px}
+.card-featured h3{font-size:1.65rem}
+.card-featured .excerpt{font-size:1rem}
+
+/* ---------- Página do post ---------- */
+.backlink{display:inline-block;margin:8px 0 18px;font-weight:600;font-size:.9rem;color:var(--ink-soft);text-decoration:none}
+.backlink:hover{color:var(--primary-dark)}
+.post{max-width:740px;margin:0 auto;padding-top:10px}
+.post-head .chip-static{margin-bottom:10px}
+.post-head h1{font-family:var(--font-display);font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+.post-cover{height:190px;border-radius:22px;display:grid;place-items:center;margin:22px 0 26px}
+.post-cover .cover-emoji{font-size:3.4rem}
+.post-body p{margin-bottom:18px;font-size:1.05rem;line-height:1.75;white-space:pre-line}
+.post-body p:first-child{font-size:1.12rem;color:#4A3628}
+.notice{background:#FBF3E2;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.9rem;margin-bottom:16px}
+.post-admin{margin-top:8px}
+.post-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.post-foot .backlink{margin:0}
+
+/* ---------- Estados vazios / 404 ---------- */
+.empty,.notfound{text-align:center;padding:56px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:22px}
+.empty-emoji{font-size:3rem;margin-bottom:10px}
+.notfound h1{font-family:var(--font-display);margin-bottom:8px}
+.notfound .btn{margin-top:18px}
+
+/* ---------- Sobre ---------- */
+.about{padding-top:26px}
+.about>h1{font-family:var(--font-display);font-size:2.1rem;margin-bottom:12px}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.about-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.about-card h2{font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px}
+.about-card p{color:var(--ink-soft);font-size:.95rem}
+.about-card .btn{margin-top:12px}
+code{background:#F6EBDC;padding:2px 7px;border-radius:7px;font-size:.9em}
+
+/* ---------- Admin ---------- */
+.admin{padding-top:26px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 26px}
+.admin-head h1{font-family:var(--font-display);font-size:1.9rem;margin-bottom:6px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.admin-row h3{font-family:var(--font-display);font-size:1.1rem;margin-top:6px}
+.admin-row .meta{margin-top:4px}
+.admin-row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.badge-pub{background:#E3F1D9;color:#3F6B2E}
+.badge-draft{background:#FBEFD3;color:#8A6414}
+
+/* ---------- Editor ---------- */
+.editor{max-width:760px;margin:0 auto;padding-top:14px}
+.editor h1{font-family:var(--font-display);font-size:1.9rem;margin:6px 0 22px}
+.editor-form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field label{font-weight:700;font-size:.9rem}
+.field .muted{font-weight:400}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=password],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--primary)}
+textarea{resize:vertical;line-height:1.6}
+#f-content{min-height:240px}
+.form-error{background:#FBEAE8;color:var(--danger);border-radius:10px;padding:10px 14px;font-size:.9rem;margin-bottom:14px}
+.editor-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.hint{background:#F6EBDC;border-radius:12px;padding:12px 14px;font-size:.83rem;color:#6E4B22;margin-top:14px}
+.field .hint{margin-top:6px}
+
+/* ---------- Login ---------- */
+.login-wrap{display:grid;place-items:center;padding-top:44px}
+.login-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px 32px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.login-card .lock{font-size:2.6rem;margin-bottom:8px}
+.login-card h1{font-family:var(--font-display);font-size:1.6rem;margin-bottom:8px}
+.login-card form{text-align:left;margin-top:18px}
+.login-card label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.login-card .form-error{margin-top:10px;margin-bottom:0}
+.login-card .btn{margin-top:14px}
+.login-card .hint{text-align:left}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(59,42,32,.45);display:grid;place-items:center;padding:20px;overflow:auto}
+.modal{background:var(--surface);border-radius:20px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal h2{font-family:var(--font-display);font-size:1.35rem;margin-bottom:10px;padding-right:36px}
+.modal p{color:var(--ink-soft);font-size:.95rem;margin-bottom:10px}
+.modal ul{margin:0 0 10px 18px;color:var(--ink-soft);font-size:.93rem}
+.modal li{margin-bottom:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.modal-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#F6EBDC;font-size:.9rem;line-height:1}
+.modal-x:hover{background:#EFDFC8}
+.no-scroll{overflow:hidden}
+
+/* ---------- Banner de consentimento ---------- */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;padding:14px 16px;pointer-events:none}
+.consent-card{pointer-events:auto;background:var(--ink);color:#FFF3E2;border-radius:16px;padding:14px 18px;max-width:760px;width:100%;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 16px 40px rgba(0,0,0,.28);font-size:.9rem}
+.consent-actions{display:flex;gap:8px;flex-wrap:wrap}
+.consent .btn-ghost{background:transparent;border-color:rgba(255,243,226,.4);color:#FFF3E2}
+.consent .btn-ghost:hover{border-color:#FFF3E2;color:#fff}
+
+/* ---------- Toast ---------- */
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#FFF3E2;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:20px}
+.footer-inner{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.foot-brand{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.foot-links{font-size:.9rem;color:var(--ink-soft)}
+.foot-links a{color:var(--ink-soft);text-decoration:none;font-weight:600}
+.foot-links a:hover{color:var(--primary-dark)}
+.linklike{background:none;border:none;cursor:pointer;font:inherit;color:var(--ink-soft);font-weight:600;padding:0}
+.linklike:hover{color:var(--primary-dark);text-decoration:underline}
+.foot-note{font-size:.8rem}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:34px 28px}
+  .hero-art{justify-content:center}
+  .hero-art svg{width:min(100%,230px)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav-links a{padding:8px 10px;font-size:.92rem}
+  .hero{padding:26px 20px;border-radius:22px}
+  .toolbar{align-items:stretch}
+  .searchbox input{width:100%}
+  .chips{overflow-x:auto;padding-bottom:2px}
+  .field-row{grid-template-columns:1fr}
+  .card-featured .card-link{flex-direction:column}
+  .card-featured .card-cover{width:100%;min-height:140px}
+  .card-featured .card-body{padding:20px}
+  .editor-form{padding:20px 16px}
+  .login-card{padding:28px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" data-action="skip-main">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#/" aria-label="Ronrom — página inicial">
+        <span class="brand-paw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.6"/><ellipse cx="5.2" cy="10.4" rx="2.2" ry="2.8" transform="rotate(-18 5.2 10.4)"/><ellipse cx="9.4" cy="6.6" rx="2.2" ry="2.9" transform="rotate(-6 9.4 6.6)"/><ellipse cx="14.6" cy="6.6" rx="2.2" ry="2.9" transform="rotate(6 14.6 6.6)"/><ellipse cx="18.8" cy="10.4" rx="2.2" ry="2.8" transform="rotate(18 18.8 10.4)"/></svg></span>
+        <span>Ronrom<small>diário felino</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#/">Início</a>
+        <a href="#/sobre">Sobre</a>
+        <a href="#/admin" class="admin-entry">Admin</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="foot-brand">🐾 Ronrom — diário felino</p>
+    <p class="foot-links">
+      <a href="#/">Início</a> ·
+      <a href="#/sobre">Sobre</a> ·
+      <button type="button" class="linklike" data-action="open-privacy">Privacidade</button> ·
+      <a href="#/admin" class="admin-entry">Admin</a>
+    </p>
+    <p class="muted foot-note">HTML, CSS e JS puros · custo R$ 0/mês · seus dados ficam só no seu navegador.</p>
+  </div>
+</footer>
+
+<div class="consent" id="consentBanner" hidden role="region" aria-label="Aviso de privacidade">
+  <div class="consent-card">
+    <p>🍪 <strong>Sem cookies de rastreio.</strong> Este blog guarda apenas dados locais no seu navegador (posts e sessão). Nada é enviado a terceiros.</p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-action="open-privacy">Política de privacidade</button>
+      <button type="button" class="btn btn-small btn-primary" data-action="accept-consent">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   RONROM — blog de gatos (single-file, custo R$ 0)
+   Camadas: utilidades → armazenamento (LGPD) → dados → views → eventos
+   ================================================================ */
+
+/* ---------- 0. Utilidades ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function fmtDate(iso){
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function readMin(text){
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- 1. Armazenamento seguro (LGPD: minimização + fallback) ---------- */
+const K_POSTS = 'ronrom:posts:v1';
+const K_CONSENT = 'ronrom:consent:v1';
+const K_ADMIN = 'ronrom:admin:v1';
+
+const LS = {
+  ok: (() => { try { localStorage.setItem('__r', '1'); localStorage.removeItem('__r'); return true; } catch (e) { return false; } })(),
+  get(k){ if (!this.ok) return null; try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ if (!this.ok) return false; try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k){ if (!this.ok) return; try { localStorage.removeItem(k); } catch (e) {} }
+};
+const SS = {
+  ok: (() => { try { sessionStorage.setItem('__r', '1'); sessionStorage.removeItem('__r'); return true; } catch (e) { return false; } })(),
+  get(k){ if (!this.ok) return null; try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ if (!this.ok) return false; try { sessionStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k){ if (!this.ok) return; try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ---------- 2. Constantes de domínio ---------- */
+const CATS = ['Comportamento', 'Saúde', 'Curiosidades', 'Adoção'];
+const CAT_META = {
+  'Comportamento': { emoji: '🐾', from: '#FFE3C7', to: '#FFC98F' },
+  'Saúde':         { emoji: '🩺', from: '#DFF0D8', to: '#B9DCA8' },
+  'Curiosidades':  { emoji: '✨', from: '#FFF1BF', to: '#FFDD7A' },
+  'Adoção':        { emoji: '🏡', from: '#E4E7FB', to: '#C7CDF5' }
+};
+const CAT_FALLBACK = { emoji: '🐱', from: '#FFE3C7', to: '#FFC98F' };
+const DEMO_PASSWORD = 'ronrom2026';
+
+/* ---------- 3. Estado ---------- */
+let consent = LS.get(K_CONSENT) === 'accepted' ? 'accepted' : 'pending';
+let isAdmin = SS.get(K_ADMIN) === '1';
+let cache = null;
+const ui = { cat: 'Todas', q: '', timer: null };
+
+/* ---------- 4. Conteúdo inicial (seed) ---------- */
+function seedPosts(){
+  return [
+    {
+      id: 's1',
+      title: 'Por que seu gato amassa o cobertor? A ciência do “fazer biscoito”',
+      category: 'Comportamento',
+      excerpt: 'Aquele movimento de patinhas que derrete qualquer humano tem raízes na infância — e é um dos maiores elogios que um gato pode fazer à sua casa.',
+      content: `Se você convive com um gato, já viu a cena: ele sobe no colo, encosta o focinho no cobertor e começa a alternar as patas dianteiras num ritmo lento e hipnótico. É o famoso "amassar pão" — ou, em inglês, making biscuits.
+
+O gesto começa na infância. Filhotes amassam o ventre da mãe para estimular a descida do leite, e a associação entre o movimento, o aconchego e a segurança fica gravada para sempre. Em gatos adultos, ele reaparece nos momentos de relaxamento profundo: no colo de alguém de confiança, numa manta macia, na caminha preferida.
+
+Há também uma explicação territorial. As patas dos gatos têm glândulas odoríferas: ao amassar, o bichano espalha seu cheiro e marca o espaço como seu. Traduzindo: "aqui é meu lugar — e você faz parte dele".
+
+Para quem convive com um gato, o recado é simples: biscoito amassado é sinal de que ele se sente em casa. Retribua com uma manta felpuda e bastante carinho.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-28T12:00:00Z',
+      updatedAt: '2026-12-28T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's2',
+      title: 'Sete sinais de que seu gato está feliz (e você talvez não tenha percebido)',
+      category: 'Comportamento',
+      excerpt: 'Gatos não abanam o rabo como cães. A felicidade felina é sutil — e mora nos detalhes do dia a dia.',
+      content: `Gatos são mestres da discrição. Diferentemente dos cães, não fazem festa escancarada — e é por isso que tanta gente confunde tranquilidade com indiferença. A boa notícia: felinos felizes deixam pistas, e algumas são adoráveis.
+
+1. Rabo em ponto de interrogação. Um rabo erguido com a ponta curvada como um gancho é o equivalente felino de um aceno animado.
+
+2. Olhos semicerrados. Quando seu gato olha para você e fecha os olhos devagar, está dizendo, na língua dele, que confia em você.
+
+3. Ronrom em corpo mole. O ronronar também aparece em situações de estresse, então o contexto importa: se vem acompanhado de olhos fechados e postura relaxada, é sinal de contentamento.
+
+4. Cabeçadas carinhosas. Esfregar a cabeça em você (o "bunting") é uma forma de marcar território com cheiro — um jeito educado de dizer que você é dele.
+
+5. Barriga para cima. Expor o ponto mais vulnerável só acontece em ambiente de confiança total. Cuidado: é um convite para carinho, não necessariamente para cócegas na barriga.
+
+6. Brincadeira com horário marcado. Gatos felizes têm aquele pique de caça no fim do dia, mesmo que seja com um ratinho de brinquedo.
+
+7. Rotina estável. Comer, beber, usar a caixa de areia e dormir nos horários de sempre é um dos maiores indicadores de bem-estar — e um dos primeiros sinais a mudar quando algo está errado.
+
+Cada gato tem sua própria gramática de afeto. Aprenda a dele e retribua no mesmo dialeto.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-21T12:00:00Z',
+      updatedAt: '2026-12-21T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's3',
+      title: 'Ronrom: o som que acalma (e o que a ciência já sabe sobre ele)',
+      category: 'Curiosidades',
+      excerpt: 'O ronronar é um dos poucos sons do mundo animal que funciona como uma espécie de idioma universal do bem-estar — com frequências que intrigam cientistas.',
+      content: `O ronrom nasce de uma vibração das cordas vocais e do diafragma, num ciclo que começa nos primeiros dias de vida. Filhotes recém-nascidos já ronronam — e a mãe responde no mesmo tom. É a primeira conversa de uma vida inteira.
+
+As frequências ficam, em média, entre 25 e 150 Hz. Há estudos que investigam se vibrações nessa faixa podem ajudar na recuperação de tecidos e no alívio de dores; a ciência ainda debate o tamanho real desse efeito, mas o interesse segue firme.
+
+Curiosidade importante: o ronrom não é só de felicidade. Gatos também ronronam quando estão nervosos ou sentindo dor — é uma espécie de autoacalmar. O contexto é que dá o significado: corpo mole e olhos fechados pedem aconchego; corpo tenso na sala de espera do veterinário é pedido de conforto.
+
+Para os humanos, o efeito também é real. Conviver com o ronrom de um gato está associado a sensações de calma e bem-estar. Talvez seja por isso que esse som atravessa gerações como sinônimo de paz.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-15T12:00:00Z',
+      updatedAt: '2026-12-15T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's4',
+      title: 'O que a caixa de areia diz sobre a saúde do seu gato',
+      category: 'Saúde',
+      excerpt: 'Antes de qualquer exame caro, a rotina do banheiro felino já entrega pistas valiosas. Aprenda a observar.',
+      content: `Muita gente trata a caixa de areia como assunto tabu, mas ela é, na prática, o painel de indicadores da saúde do seu gato. Frequência, volume, consistência e cheiro contam histórias — e quanto antes você souber lê-las, melhor.
+
+Xixi: a maioria dos gatos urina de duas a quatro vezes por dia. Fique atento a mudanças bruscas: muitos episódios em pouco tempo, nenhum durante o dia todo, idas repetidas com esforço ou miados ao urinar pedem avaliação veterinária.
+
+Fezes: o ideal é encontrar fezes firmes, fáceis de recolher. Diarreia persistente, sangue ou presença de vermes justificam uma consulta.
+
+Rotina que ajuda: limpe a caixa pelo menos uma vez ao dia, mantenha uma por gato mais uma de reserva (a regra do "n + 1") e prefira areia fina e sem perfume, a favorita da maioria.
+
+Este conteúdo é informativo e não substitui a avaliação de um médico-veterinário.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-09T12:00:00Z',
+      updatedAt: '2026-12-09T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's5',
+      title: 'Adoção responsável: o guia descomplicado para o primeiro encontro',
+      category: 'Adoção',
+      excerpt: 'Adotar é assumir uma parceria de 15 anos. Veja o que preparar antes de levar seu novo companheiro para casa.',
+      content: `A decisão de adotar vem do coração, mas a preparação pede método. Antes do grande dia, responda com honestidade: sua rotina, seu orçamento e sua casa comportam um gato por mais de uma década?
+
+A casa: telas nas janelas são indispensáveis — gatos são acrobatas, e a "síndrome do gato paraquedista" é totalmente prevenível. Reserve também cantinhos separados e tranquilos para comida, água e caixa de areia.
+
+O primeiro encontro: deixe o gato explorar no tempo dele. Monte um "quarto de quarentena" com água, comida, areia e uma toalha com o cheiro do abrigo. Pressa é sobrecarga; com dois ou três dias de calma, a confiança floresce.
+
+Os custos: ração de qualidade, areia, vacinas, vermífugos e revisões veterinárias formam o básico. Feiras e abrigos costumam entregar o gato já vacinado e castrado — pergunte sempre.
+
+Adotar é transformar duas vidas: a dele e a sua.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-02T12:00:00Z',
+      updatedAt: '2026-12-02T12:00:00Z',
+      status: 'published'
+    },
+    {
+      id: 's6',
+      title: 'Introdução gradual entre gatos: o manual da paz em quatro atos',
+      category: 'Comportamento',
+      excerpt: 'Chegou um novo gato em casa? A pressa é a maior inimiga da harmonia felina. Veja o passo a passo em quatro atos.',
+      content: `Gatos são territoriais por instinto. Apresentar dois felinos cara a cara no primeiro dia é quase garantia de estresse — e de uma briga que poderia ter sido evitada com um pouco de paciência.
+
+Ato 1 — Quarentena: o recém-chegado fica em um cômodo próprio, com água, comida, areia e esconderijos, por pelo menos uma semana.
+
+Ato 2 — Troca de cheiros: passe uma toalha limpa no rostinho de cada gato e deixe a do outro no espaço dele. Cheiro familiar antes de rosto desconhecido.
+
+Ato 3 — Encontros visuais: portas entreabertas, telas de proteção ou uma grade deixam os dois se verem sem contato. Associe cada encontro a petiscos.
+
+Ato 4 — Contato supervisionado: encontros curtos, com brinquedos e sempre com supervisão. Se houver rosnados, separe sem gritos e volte um passo.
+
+Cada gato tem seu ritmo. O manual funciona melhor com paciência do que com pressa.`,
+      author: 'Equipe Ronrom',
+      createdAt: '2026-12-29T12:00:00Z',
+      updatedAt: '2026-12-29T12:00:00Z',
+      status: 'draft'
+    }
+  ];
+}
+
+/* ---------- 5. Camada de dados (repositório local) ---------- */
+function allPosts(){
+  if (cache) return cache;
+  if (consent === 'accepted'){
+    const raw = LS.get(K_POSTS);
+    if (raw){
+      try { const arr = JSON.parse(raw); if (Array.isArray(arr)){ cache = arr; return cache; } } catch (e) {}
+    }
+  }
+  cache = seedPosts();
+  persist();
+  return cache;
+}
+function persist(){ if (consent === 'accepted') LS.set(K_POSTS, JSON.stringify(cache)); }
+function setPosts(posts){ cache = posts; persist(); }
+
+function savePost(data){
+  const posts = allPosts().slice();
+  const now = new Date().toISOString();
+  if (data.id){
+    const i = posts.findIndex(p => p.id === data.id);
+    if (i === -1) return null;
+    posts[i] = Object.assign({}, posts[i], {
+      title: data.title, category: data.category, excerpt: data.excerpt,
+      content: data.content, status: data.status,
+      updatedAt: now, readMin: readMin(data.content)
+    });
+    setPosts(posts);
+    return posts[i];
+  }
+  const post = {
+    id: uid(), title: data.title, category: data.category, excerpt: data.excerpt,
+    content: data.content, status: data.status,
+    author: 'Equipe Ronrom', createdAt: now, updatedAt: now, readMin: readMin(data.content)
+  };
+  posts.push(post);
+  setPosts(posts);
+  return post;
+}
+function toggleStatus(id){
+  const posts = allPosts().slice();
+  const p = posts.find(x => x.id === id);
+  if (!p) return null;
+  p.status = p.status === 'published' ? 'draft' : 'published';
+  p.updatedAt = new Date().toISOString();
+  setPosts(posts);
+  return p;
+}
+function deletePost(id){ setPosts(allPosts().filter(x => x.id !== id)); }
+
+/* ---------- 6. Autenticação (demo) e LGPD ---------- */
+function login(pw){
+  if (pw === DEMO_PASSWORD){ isAdmin = true; SS.set(K_ADMIN, '1'); return true; }
+  return false;
+}
+function logout(){ isAdmin = false; SS.del(K_ADMIN); }
+
+function acceptConsent(){
+  consent = 'accepted';
+  LS.set(K_CONSENT, 'accepted');
+  if (cache) LS.set(K_POSTS, JSON.stringify(cache));
+  const b = $('#consentBanner'); if (b) b.hidden = true;
+  toast('Consentimento registrado. Tudo fica só no seu navegador.');
+}
+function wipeData(){
+  LS.del(K_POSTS); LS.del(K_CONSENT); SS.del(K_ADMIN);
+  cache = null; consent = 'pending'; isAdmin = false;
+  closeModal();
+  const b = $('#consentBanner'); if (b) b.hidden = false;
+  toast('Dados locais apagados.');
+  navigate('#/');
+}
+
+/* ---------- 7. UI: toast, modal, navegação ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+let lastFocus = null;
+function openModal(inner){
+  const root = $('#modal-root');
+  root.innerHTML =
+    '<div class="overlay">' +
+      '<div class="modal" role="dialog" aria-modal="true">' +
+        '<button type="button" class="modal-x" data-action="close-modal" aria-label="Fechar">✕</button>' +
+        inner +
+      '</div>' +
+    '</div>';
+  const modal = root.querySelector('.modal');
+  const h2 = modal.querySelector('h2');
+  if (h2){ h2.id = 'modal-title'; modal.setAttribute('aria-labelledby', 'modal-title'); }
+  lastFocus = document.activeElement;
+  const x = modal.querySelector('.modal-x');
+  if (x) x.focus();
+  document.body.classList.add('no-scroll');
+}
+function closeModal(){
+  const root = $('#modal-root');
+  if (!root || !root.firstChild) return;
+  root.innerHTML = '';
+  document.body.classList.remove('no-scroll');
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  lastFocus = null;
+}
+function modalOpen(){ const r = $('#modal-root'); return !!(r && r.firstChild); }
+
+function navigate(hash){
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+/* ---------- 8. Views ---------- */
+const CAT_SVG = `
+<svg viewBox="0 0 340 280" role="img" aria-label="Ilustração de um gato laranja dormindo">
+  <ellipse cx="170" cy="252" rx="140" ry="20" fill="#F1E4D2"/>
+  <path d="M262 218 C310 210 318 172 296 152" fill="none" stroke="#E8792E" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 236 C84 150 120 118 170 118 C220 118 256 150 256 236 Z" fill="#E8792E"/>
+  <path d="M120 152 C118 172 118 192 122 210" stroke="#C95F1B" stroke-width="8" stroke-linecap="round" fill="none" opacity=".5"/>
+  <path d="M170 130 C168 152 168 174 170 196" stroke="#C95F1B" stroke-width="8" stroke-linecap="round" fill="none" opacity=".5"/>
+  <path d="M220 152 C222 172 222 192 218 210" stroke="#C95F1B" stroke-width="8" stroke-linecap="round" fill="none" opacity=".5"/>
+  <ellipse cx="132" cy="232" rx="26" ry="13" fill="#FFF3E2"/>
+  <ellipse cx="208" cy="232" rx="26" ry="13" fill="#FFF3E2"/>
+  <path d="M112 88 L96 34 L146 58 Z" fill="#E8792E"/>
+  <path d="M228 88 L244 34 L194 58 Z" fill="#E8792E"/>
+  <path d="M114 78 L104 48 L134 62 Z" fill="#F6B79A"/>
+  <path d="M226 78 L236 48 L206 62 Z" fill="#F6B79A"/>
+  <circle cx="170" cy="104" r="66" fill="#E8792E"/>
+  <path d="M158 46 C158 54 158 62 160 68" stroke="#C95F1B" stroke-width="7" stroke-linecap="round" opacity=".5" fill="none"/>
+  <path d="M182 46 C182 54 182 62 180 68" stroke="#C95F1B" stroke-width="7" stroke-linecap="round" opacity=".5" fill="none"/>
+  <ellipse cx="170" cy="126" rx="38" ry="28" fill="#FFF3E2"/>
+  <path d="M126 100 C134 110 148 110 156 100" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+  <path d="M184 100 C192 110 206 110 214 100" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+  <path d="M163 118 h14 l-7 9 z" fill="#D96A5B"/>
+  <path d="M170 127 c-2 8 -10 10 -16 7 M170 127 c2 8 10 10 16 7" fill="none" stroke="#3B2A20" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M102 118 L66 110 M102 128 L68 132 M238 118 L274 110 M238 128 L272 132" stroke="#3B2A20" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <text x="268" y="70" font-size="26" font-family="Georgia, serif" fill="#7C9A6D" transform="rotate(-8 268 70)">z</text>
+  <text x="288" y="46" font-size="20" font-family="Georgia, serif" fill="#7C9A6D" transform="rotate(-8 288 46)">z</text>
+  <text x="302" y="28" font-size="15" font-family="Georgia, serif" fill="#7C9A6D" transform="rotate(-8 302 28)">z</text>
+</svg>`;
+
+function updateNav(){
+  document.querySelectorAll('.admin-entry').forEach(a => { a.textContent = isAdmin ? 'Painel' : 'Admin'; });
+}
+
+function heroHTML(){
+  return `
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">🐾 Diário felino · custo R$ 0</p>
+      <h1>Histórias, ciência e preguiça felina.</h1>
+      <p class="lead">Um blog feito por quem ama gatos: comportamento, saúde e curiosidades, com textos curtos para ler entre uma soneca e outra.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-action="scroll-posts">Explorar artigos</button>
+        <a class="btn btn-ghost" href="#/sobre">Sobre o blog</a>
+      </div>
+      <p class="hero-note">🔒 Publicação exclusiva para a administração — leitores só leem.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">${CAT_SVG}</div>
+  </section>`;
+}
+
+function viewHome(){
+  document.title = 'Ronrom — o blog dos gatos';
+  $('#app').innerHTML = heroHTML() + `
+    <section id="posts" class="posts-section" aria-labelledby="posts-title">
+      <div class="section-head">
+        <h2 id="posts-title">Últimos miados</h2>
+        <p class="muted" id="postCount" aria-live="polite"></p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filtrar por categoria">
+          ${['Todas'].concat(CATS).map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${ui.cat === c}">${c}</button>`).join('')}
+        </div>
+        <div class="searchbox">
+          <label class="sr-only" for="search">Buscar artigos</label>
+          <input id="search" type="search" placeholder="Buscar miados…" value="${esc(ui.q)}" autocomplete="off">
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>`;
+  renderGrid();
+}
+
+function cardHTML(p, featured){
+  const m = CAT_META[p.category] || CAT_FALLBACK;
+  return `
+  <article class="card${featured ? ' card-featured' : ''}">
+    <a class="card-link" href="#/post/${encodeURIComponent(p.id)}" aria-label="Ler: ${esc(p.title)}">
+      <div class="card-cover" style="background:linear-gradient(135deg, ${m.from}, ${m.to})" aria-hidden="true"><span class="cover-emoji">${m.emoji}</span></div>
+      <div class="card-body">
+        <span class="chip-static">${esc(p.category)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="excerpt">${esc(p.excerpt)}</p>
+        <p class="meta">${fmtDate(p.createdAt)} · ${p.readMin || readMin(p.content)} min de leitura</p>
+      </div>
+    </a>
+  </article>`;
+}
+
+function renderGrid(){
+  const grid = $('#grid');
+  if (!grid) return;
+  const q = norm(ui.q.trim());
+  const pub = allPosts()
+    .filter(p => p.status === 'published')
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const filtered = pub.filter(p =>
+    (ui.cat === 'Todas' || p.category === ui.cat) &&
+    (!q || norm(p.title + ' ' + p.excerpt + ' ' + p.content).includes(q))
+  );
+  const count = $('#postCount');
+  if (count) count.textContent = filtered.length ? (filtered.length + (filtered.length > 1 ? ' artigos' : ' artigo')) : '';
+  if (!filtered.length){
+    grid.innerHTML = '<div class="empty"><div class="empty-emoji">🐈</div><p>Nenhum miado encontrado por aqui.</p><p class="muted">Tente outra palavra ou categoria.</p></div>';
+    return;
+  }
+  const showFeatured = ui.cat === 'Todas' && !q && filtered.length > 1;
+  if (showFeatured){
+    const f = filtered[0];
+    const rest = filtered.slice(1);
+    grid.innerHTML = cardHTML(f, true) + '<div class="grid">' + rest.map(p => cardHTML(p, false)).join('') + '</div>';
+  } else {
+    grid.innerHTML = '<div class="grid">' + filtered.map(p => cardHTML(p, false)).join('') + '</div>';
+  }
+}
+
+function notFoundHTML(title, msg){
+  return `<section class="notfound"><div class="empty-emoji">🙀</div><h1>${esc(title)}</h1><p class="muted">${esc(msg)}</p><a class="btn btn-primary" href="#/">Voltar ao início</a></section>`;
+}
+
+function viewPost(id){
+  const p = allPosts().find(x => x.id === id);
+  if (!p || (p.status !== 'published' && !isAdmin)){
+    document.title = 'Artigo não encontrado · Ronrom';
+    $('#app').innerHTML = notFoundHTML('Artigo não encontrado', 'Ele pode ter sido despublicado ou nunca existiu. Que tal voltar para a home?');
+    return;
+  }
+  document.title = p.title + ' · Ronrom';
+  const m = CAT_META[p.category] || CAT_FALLBACK;
+  const paras = p.content.split(/\n\s*\n/).map(t => `<p>${esc(t.trim())}</p>`).join('');
+  $('#app').innerHTML = `
+  <article class="post">
+    <a class="backlink" href="#/">← Voltar para o início</a>
+    ${p.status !== 'published' ? '<div class="notice">📝 Rascunho — visível apenas para a administração.</div>' : ''}
+    <header class="post-head">
+      <span class="chip-static">${esc(p.category)}</span>
+      <h1>${esc(p.title)}</h1>
+      <p class="meta">Por ${esc(p.author || 'Equipe Ronrom')} · ${fmtDate(p.createdAt)} · ${p.readMin || readMin(p.content)} min de leitura</p>
+    </header>
+    <div class="post-cover" style="background:linear-gradient(135deg, ${m.from}, ${m.to})" aria-hidden="true"><span class="cover-emoji">${m.emoji}</span></div>
+    <div class="post-body">${paras}</div>
+    ${isAdmin ? `<div class="post-admin"><a class="btn btn-ghost" href="#/admin/editar/${encodeURIComponent(p.id)}">✏️ Editar este post</a></div>` : ''}
+    <footer class="post-foot"><a class="backlink" href="#/">← Ver mais artigos</a></footer>
+  </article>`;
+}
+
+function viewSobre(){
+  document.title = 'Sobre · Ronrom';
+  $('#app').innerHTML = `
+  <section class="about">
+    <h1>Sobre o Ronrom</h1>
+    <p class="lead">O Ronrom é um blog de gatos — comportamento, saúde, curiosidades e adoção — pensado para ser leve, acessível e barato: exatamente R$ 0 por mês.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h2>🔒 Só o admin publica</h2>
+        <p>Leitores navegam, buscam e leem. Criar, editar, publicar e excluir posts exige a senha de administração — nesta demo, <code>ronrom2026</code>. Em produção, a publicação fica protegida por um CMS baseado em Git com acesso restrito ao repositório.</p>
+      </div>
+      <div class="about-card">
+        <h2>🛡️ Privacidade em primeiro lugar</h2>
+        <p>Nada de rastreadores, cookies de terceiros ou cadastro de leitores. O pouco que existe fica no seu próprio navegador — e você pode apagar quando quiser.</p>
+        <button type="button" class="btn btn-small btn-ghost" data-action="open-privacy">Ver política de privacidade</button>
+      </div>
+      <div class="about-card">
+        <h2>⚙️ Como foi feito</h2>
+        <p>HTML, CSS e JavaScript puros, num único arquivo: sem frameworks, sem CDN, sem banco de dados externo. Publicação em hospedagem estática gratuita.</p>
+      </div>
+      <div class="about-card">
+        <h2>🐾 Acessível por padrão</h2>
+        <p>Contraste adequado, navegação por teclado, foco visível, textos alternativos e respeito a quem prefere menos animação.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Admin ---------- */
+function viewAdmin(h){
+  if (!isAdmin){ viewLogin(); return; }
+  if (h === '#/admin/novo'){ viewEditor(null); return; }
+  if (h.startsWith('#/admin/editar/')){ viewEditor(decodeURIComponent(h.slice(15))); return; }
+  viewDashboard();
+}
+
+function viewLogin(){
+  document.title = 'Área do administrador · Ronrom';
+  $('#app').innerHTML = `
+  <section class="login-wrap">
+    <div class="login-card">
+      <div class="lock" aria-hidden="true">🔒</div>
+      <h1>Área do administrador</h1>
+      <p class="muted">Só quem tem a chave publica por aqui. Entre para gerenciar os posts.</p>
+      <form id="loginForm" novalidate>
+        <label for="pw">Senha de administração</label>
+        <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="loginError" role="alert" hidden>Senha incorreta. Tente novamente.</p>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+      <p class="hint">🧪 Demonstração local: use a senha <code>ronrom2026</code>. Em produção, a publicação é protegida pelo repositório/CMS (veja “Sobre”).</p>
+    </div>
+  </section>`;
+  const pw = $('#pw');
+  if (pw) pw.focus();
+}
+
+function viewDashboard(){
+  document.title = 'Painel do administrador · Ronrom';
+  const posts = allPosts().slice().sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+  const pub = posts.filter(p => p.status === 'published').length;
+  $('#app').innerHTML = `
+  <section class="admin">
+    <div class="admin-head">
+      <div>
+        <h1>Painel do administrador</h1>
+        <p class="muted">${posts.length} post${posts.length !== 1 ? 's' : ''} no total · ${pub} publicado${pub !== 1 ? 's' : ''} · só você publica aqui.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn btn-primary" href="#/admin/novo">＋ Novo post</a>
+        <button type="button" class="btn btn-ghost" data-action="logout">Sair</button>
+      </div>
+    </div>
+    <div class="admin-list">
+      ${posts.length ? posts.map(adminRowHTML).join('') : '<div class="empty"><div class="empty-emoji">🗂️</div><p>Nenhum post ainda. Crie o primeiro!</p></div>'}
+    </div>
+  </section>`;
+}
+
+function adminRowHTML(p){
+  const published = p.status === 'published';
+  return `
+  <article class="admin-row">
+    <div class="admin-row-main">
+      <span class="badge ${published ? 'badge-pub' : 'badge-draft'}">${published ? 'Publicado' : 'Rascunho'}</span>
+      <h3>${esc(p.title)}</h3>
+      <p class="meta">${esc(p.category)} · atualizado em ${fmtDate(p.updatedAt || p.createdAt)}</p>
+    </div>
+    <div class="admin-row-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-action="toggle-status" data-id="${p.id}">${published ? 'Despublicar' : 'Publicar'}</button>
+      <a class="btn btn-small btn-ghost" href="#/admin/editar/${encodeURIComponent(p.id)}">Editar</a>
+      <button type="button" class="btn btn-small btn-danger" data-action="delete-post" data-id="${p.id}">Excluir</button>
+      ${published ? `<a class="btn btn-small btn-ghost" href="#/post/${encodeURIComponent(p.id)}">Ver</a>` : ''}
+    </div>
+  </article>`;
+}
+
+function viewEditor(id){
+  let p = null;
+  if (id){
+    p = allPosts().find(x => x.id === id);
+    if (!p){
+      $('#app').innerHTML = notFoundHTML('Post não encontrado', 'Volte ao painel e tente de novo.');
+      return;
+    }
+  }
+  document.title = (p ? 'Editar post' : 'Novo post') + ' · Ronrom';
+  $('#app').innerHTML = `
+  <section class="editor">
+    <a class="backlink" href="#/admin">← Voltar ao painel</a>
+    <h1>${p ? 'Editar post' : 'Novo post'}</h1>
+    <form id="postForm" class="editor-form" novalidate>
+      <input type="hidden" name="id" value="${p ? esc(p.id) : ''}">
+      <div class="field">
+        <label for="f-title">Título *</label>
+        <input id="f-title" name="title" type="text" maxlength="90" required value="${p ? esc(p.title) : ''}" placeholder="Ex.: Por que gatos dormem em caixas?">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-cat">Categoria *</label>
+          <select id="f-cat" name="category" required>${CATS.map(c => `<option ${p && p.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field">
+          <label for="f-status">Salvar como</label>
+          <select id="f-status" name="status">
+            <option value="published" ${!p || p.status === 'published' ? 'selected' : ''}>Publicado</option>
+            <option value="draft" ${p && p.status === 'draft' ? 'selected' : ''}>Rascunho</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-excerpt">Resumo <span class="muted">(aparece na lista; opcional)</span></label>
+        <textarea id="f-excerpt" name="excerpt" rows="2" maxlength="200" placeholder="Uma ou duas frases que dão vontade de ler…">${p ? esc(p.excerpt) : ''}</textarea>
+      </div>
+      <div class="field">
+        <label for="f-content">Conteúdo *</label>
+        <textarea id="f-content" name="content" rows="12" required placeholder="Escreva aqui. Separe os parágrafos com uma linha em branco.">${p ? esc(p.content) : ''}</textarea>
+        <p class="hint">Dica: separe parágrafos com uma linha em branco.</p>
+      </div>
+      <p class="form-error" id="postError" role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="submit" class="btn btn-primary">${p ? 'Salvar alterações' : 'Salvar post'}</button>
+        <a class="btn btn-ghost" href="#/admin">Cancelar</a>
+      </div>
+    </form>
+  </section>`;
+}
+
+/* ---------- 9. Fluxos ---------- */
+function handlePostSubmit(f){
+  const fd = new FormData(f);
+  const title = String(fd.get('title') || '').trim();
+  const content = String(fd.get('content') || '').trim();
+  const errEl = $('#postError');
+  if (!title || !content){
+    if (errEl){
+      errEl.textContent = !title ? 'Dê um título ao post.' : 'Escreva o conteúdo do post.';
+      errEl.hidden = false;
+    }
+    const target = !title ? f.querySelector('#f-title') : f.querySelector('#f-content');
+    if (target) target.focus();
+    return;
+  }
+  if (errEl) errEl.hidden = true;
+  let excerpt = String(fd.get('excerpt') || '').trim();
+  if (!excerpt){
+    excerpt = content.replace(/\s+/g, ' ').slice(0, 140).trim();
+    if (content.length > 140) excerpt += '…';
+  }
+  const data = {
+    title: title,
+    category: String(fd.get('category') || CATS[0]),
+    excerpt: excerpt,
+    content: content,
+    status: String(fd.get('status') || 'published')
+  };
+  const id = String(fd.get('id') || '');
+  if (id) data.id = id;
+  const saved = savePost(data);
+  if (!saved){ toast('Não foi possível salvar: post não encontrado.'); return; }
+  toast(saved.status === 'published' ? 'Post salvo e publicado! 🎉' : 'Rascunho salvo. 📝');
+  navigate('#/admin');
+}
+
+function askDelete(id){
+  const p = allPosts().find(x => x.id === id);
+  if (!p) return;
+  openModal(
+    '<h2>Excluir post?</h2>' +
+    '<p>“' + esc(p.title) + '” será removido permanentemente deste navegador. Essa ação não pode ser desfeita.</p>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn btn-ghost" data-action="close-modal">Cancelar</button>' +
+      '<button type="button" class="btn btn-danger" data-action="confirm-delete" data-id="' + p.id + '">Excluir</button>' +
+    '</div>'
+  );
+}
+
+function openPrivacy(){
+  openModal(
+    '<h2>Política de Privacidade (versão demo)</h2>' +
+    '<div class="modal-text">' +
+      '<p><strong>Resumo:</strong> este blog não coleta dados pessoais em servidor algum. Tudo o que existe fica no seu próprio navegador.</p>' +
+      '<ul>' +
+        '<li><strong>O que fica salvo:</strong> os textos dos posts (para o blog funcionar), sua preferência de consentimento e, se você entrar como administrador, um marcador de sessão.</li>' +
+        '<li><strong>Onde:</strong> apenas em <em>localStorage</em> / <em>sessionStorage</em> do seu dispositivo.</li>' +
+        '<li><strong>Para quê:</strong> manter o conteúdo e a sessão de administração funcionando. Nada é enviado a terceiros.</li>' +
+        '<li><strong>Base legal:</strong> seu consentimento, dado ao clicar em “Aceitar” no aviso inicial.</li>' +
+        '<li><strong>Retenção:</strong> até você apagar. Sem prazo automático e sem cópia em outro lugar.</li>' +
+        '<li><strong>Seus direitos:</strong> a qualquer momento você pode apagar tudo com o botão abaixo (equivale a revogar o consentimento).</li>' +
+      '</ul>' +
+      '<p class="hint">🛡️ Em produção, o blog é um site estático com CMS open source — sem cadastro de leitores, sem cookies de terceiros e com dados mínimos.</p>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn btn-ghost" data-action="close-modal">Fechar</button>' +
+      '<button type="button" class="btn btn-danger" data-action="wipe-data">Apagar meus dados locais</button>' +
+    '</div>'
+  );
+}
+
+/* ---------- 10. Roteador e render ---------- */
+function render(){
+  const h = location.hash || '#/';
+  if (h.startsWith('#/post/')) viewPost(decodeURIComponent(h.slice(7)));
+  else if (h === '#/sobre') viewSobre();
+  else if (h.startsWith('#/admin')) viewAdmin(h);
+  else viewHome();
+  updateNav();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 11. Eventos (delegação) ---------- */
+document.addEventListener('click', function(e){
+  if (e.target && e.target.classList && e.target.classList.contains('overlay')){ closeModal(); return; }
+
+  const actionEl = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (actionEl){
+    const action = actionEl.dataset.action;
+    if (action === 'skip-main'){ e.preventDefault(); const app = $('#app'); if (app) app.focus(); return; }
+    if (action === 'scroll-posts'){ const el = $('#posts'); if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (action === 'accept-consent'){ acceptConsent(); return; }
+    if (action === 'open-privacy'){ openPrivacy(); return; }
+    if (action === 'wipe-data'){ wipeData(); return; }
+    if (action === 'close-modal'){ closeModal(); return; }
+    if (action === 'logout'){ logout(); toast('Você saiu do painel.'); navigate('#/'); return; }
+    if (action === 'toggle-status'){
+      const p = toggleStatus(actionEl.dataset.id);
+      if (p){ toast(p.status === 'published' ? 'Post publicado! 🎉' : 'Post despublicado — agora é rascunho.'); render(); }
+      return;
+    }
+    if (action === 'delete-post'){ askDelete(actionEl.dataset.id); return; }
+    if (action === 'confirm-delete'){
+      deletePost(actionEl.dataset.id);
+      closeModal();
+      toast('Post excluído.');
+      render();
+      return;
+    }
+    return;
+  }
+
+  const chip = e.target.closest ? e.target.closest('.chip') : null;
+  if (chip){
+    ui.cat = chip.dataset.cat;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    renderGrid();
+    return;
+  }
+});
+
+document.addEventListener('submit', function(e){
+  const f = e.target;
+  if (!f || !f.id) return;
+  if (f.id === 'loginForm'){
+    e.preventDefault();
+    const fd = new FormData(f);
+    if (login(String(fd.get('pw') || ''))){
+      toast('Bem-vindo de volta, administrador! 🐾');
+      render();
+    } else {
+      const err = $('#loginError');
+      if (err) err.hidden = false;
+      const pw = f.querySelector('#pw');
+      if (pw){ pw.select(); pw.focus(); }
+    }
+    return;
+  }
+  if (f.id === 'postForm'){
+    e.preventDefault();
+    handlePostSubmit(f);
+    return;
+  }
+});
+
+function onSearchInput(e){
+  if (e.target && e.target.id === 'search'){
+    ui.q = e.target.value;
+    clearTimeout(ui.timer);
+    ui.timer = setTimeout(renderGrid, 140);
+  }
+}
+document.addEventListener('input', onSearchInput);
+document.addEventListener('search', onSearchInput);
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && modalOpen()) closeModal();
+});
+
+/* ---------- 12. Início ---------- */
+function init(){
+  const banner = $('#consentBanner');
+  if (banner && consent !== 'accepted') banner.hidden = false;
+  window.addEventListener('hashchange', render);
+  render();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
